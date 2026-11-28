@@ -2,7 +2,7 @@
 
 Landing page da Despensa: https://despensa.online
 
-Astro 7.4.8, site estático, sem rastreadores, cookies nem scripts de terceiros.
+Astro 7.4.8, site estático, sem cookies. O único script de terceiros é o Cloudflare Web Analytics (conta visitas de forma agregada, sem cookies e sem identificar quem visita), lido pelo painel da Quintal.
 
 ```bash
 npm install
