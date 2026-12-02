@@ -1,6 +1,6 @@
 # Termos de uso da Despensa
 
-Última atualização: 25 de novembro de 2026
+Última atualização: 2 de dezembro de 2026
 
 Estes termos ficam publicados em https://despensa.online/termos.
 
@@ -126,8 +126,10 @@ O app **não tem anúncios**, nem no plano grátis nem no completo.
   muda: não dá para criar mais além do limite (nova lista, nova pessoa na casa, novo convidado) nem
   usar as funções do plano completo. O histórico de preços além de 3 meses fica guardado e volta a aparecer quando
   você assinar de novo; o CSV traz tudo.
-- **Plano e casa.** Os limites da casa seguem o plano de quem é dona dela. Se a dona assina, quem está na casa usa o
-  plano completo enquanto a assinatura valer. Se ela acabar, a casa volta aos limites do plano grátis, sem apagar nada.
+- **Plano e casa.** Se qualquer pessoa que está na casa assina, a casa toda usa o plano completo enquanto a
+  assinatura valer e a pessoa continuar na casa. Quem só foi convidado para uma lista não conta. A assinatura vale só
+  na casa em que a pessoa está agora. Se ela sair da casa, leva o plano com ela, e a casa que ficou segue o plano de
+  quem sobrou. Quando a casa volta aos limites do plano grátis, nada é apagado.
 - **Mudanças de preço ou de limite** valem para novas assinaturas. Para quem já assina, seguem as regras da loja
   (Google Play), que podem pedir a sua confirmação, e avisamos no app. Nada nestes termos tira direitos que a lei
   garante a você.
