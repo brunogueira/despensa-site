@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 25 de novembro de 2026
+Última atualização: 2 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -128,7 +128,7 @@ Se você assinar o plano completo (ver os termos de uso, seção 8), é assim:
   expirada ou reembolsada), a **data de validade**, se vai **renovar sozinha**, se está em **teste grátis** e se é uma
   **compra de teste** (feita por testadores da loja, sem cobrança real).
 - **Para quê:** só para liberar ou bloquear as funções do plano completo e mostrar o estado na tela do plano, em
-  todos os seus aparelhos. Os limites da sua casa seguem o plano da dona da casa. Nunca juntamos isso a dados de
+  todos os seus aparelhos. Se você ou outra pessoa da sua casa assina, a casa toda usa o plano completo; se você sair da casa, o plano vai com você. Nunca juntamos isso a dados de
   compras do mercado ou de preços.
 - **Nada de CPF.** O CPF do consumidor continua não sendo guardado em lugar nenhum, nem na assinatura.
 - **Sem serviço de terceiros de assinatura:** não usamos intermediário de pagamentos. A
