@@ -21,9 +21,11 @@ A Despensa é um app de lista de compras da casa, para iPhone e Android. Ela lê
 Pessoas com 18 anos ou mais, ou menores com autorização de um responsável. A leitura de notas pelo QR já foi
 conferida com notas reais do Paraná, de Pernambuco, do Rio de Janeiro, do Rio Grande do Sul e de São Paulo. Nos
 demais estados, o app tenta ler a nota pela página da Fazenda e, se não conseguir, sugere registrar a compra por
-foto. No Distrito Federal, a Fazenda pede uma verificação de segurança: no Android, o app mostra a página, você toca
-em "Continuar" e ele lê a nota (se não der, sugere a foto); no iPhone, o app abre a consulta na tela do Safari dentro do app, você
-conclui a verificação, toca em "Continuar" e depois em Compartilhar e em Despensa. A foto da nota continua como alternativa.
+foto. No Distrito Federal e em Minas Gerais, a Fazenda pede uma verificação de segurança. No iPhone, o app abre a
+consulta na tela do Safari dentro do app, você conclui a verificação, abre a nota (toca em "Continuar" no DF ou em
+"Visualizar" em Minas) e depois toca em Compartilhar e em Despensa. No Android, no Distrito Federal o app mostra a
+página, você toca em "Continuar" e ele lê a nota (se não der, sugere a foto); em Minas Gerais, sugere a foto. A foto
+da nota continua como alternativa.
 
 ## 3. Sua conta
 

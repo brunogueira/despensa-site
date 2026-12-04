@@ -85,8 +85,10 @@ para listas pessoais (visibilidade "só eu"). Como funciona:
   qualquer convidado. A lista some do aparelho do convidado; os itens que ele adicionou ou
   marcou continuam na lista. Para voltar, é preciso um convite novo.
 - **Quando é apagado:** se o dono excluir a lista, os convidados e os convites pendentes são
-  apagados junto. Se o dono sair da casa ou apagar a conta, as listas dele (inclusive as
-  compartilhadas) deixam de existir. Se um convidado apagar a conta, a participação dele em
+  apagados junto. Se o dono sair da casa (ou for removido dela) ou apagar a conta, as listas
+  dele que só ele ou pessoas escolhidas viam deixam de existir. As listas da casa toda ficam com a
+  casa, e os convidados de fora que ele tinha aprovado nelas perdem o acesso; os pedidos pendentes
+  e os convites que ainda valiam são apagados. Se um convidado apagar a conta, a participação dele em
   todas as listas e os convites que ele emitiu são removidos.
 - **Limite:** até 50 convidados por lista (os pendentes contam).
 - **Se uma lista for levada para a casa:** os convidados de fora perdem o acesso. O app avisa o
@@ -174,17 +176,20 @@ Para ler uma nota, o app consulta a página pública da Secretaria da Fazenda do
 a chave de acesso da nota. O app só abre o site oficial da Fazenda daquele estado (para alguns
 estados, o portal da Sefaz Virtual do Rio Grande do Sul, que atende a Fazenda deles); se o
 endereço do QR for outro, o app não abre nada e sugere registrar a compra por foto. No Distrito
-Federal, a Fazenda protege a consulta com uma verificação de segurança (da Cloudflare). No Android, o app
-mostra a página da consulta, a verificação passa no seu aparelho, você toca em "Continuar" e o app lê a nota;
-se não der, sugere registrar por foto. No iPhone, o app abre a consulta na tela do Safari dentro do app,
-você conclui a verificação de segurança, toca em "Continuar" e depois em Compartilhar e em Despensa (a extensão
+Federal e em Minas Gerais, a Fazenda protege a consulta com uma verificação de segurança (no DF, da
+Cloudflare; em Minas, o reCAPTCHA, do Google). No Android, no Distrito Federal, o app mostra a página da
+consulta, a verificação passa no seu aparelho, você toca em "Continuar" e o app lê a nota; se não der, sugere
+registrar por foto. Em Minas Gerais, no Android, o app sugere registrar por foto. No iPhone, nos dois estados,
+o app abre a consulta na tela do Safari dentro do app, você conclui a verificação de segurança, abre a nota
+(toca em "Continuar" no DF ou em "Visualizar" em Minas) e depois toca em Compartilhar e em Despensa (a extensão
 de compartilhar do app); registrar por foto continua disponível. A extensão entrega ao app apenas os itens
 (descrição, código, quantidade e valores), os totais, o mercado (nome, CNPJ e endereço), as formas de pagamento,
 a data e a chave, direto no seu aparelho, sem servidor intermediário. Ela não lê o quadro do consumidor nem as
 informações de interesse do contribuinte; da página inteira só procura a chave e a data. O CPF e o nome do
 consumidor não fazem parte do que é entregue nem são guardados, e o app recusa o resumo se encontrar algo com
 cara de CPF. A Fazenda
-(e a Cloudflare, que cuida da verificação) recebe essa consulta como receberia de qualquer navegador;
+(e quem cuida da verificação: a Cloudflare no DF, o Google em Minas) recebe essa consulta como receberia de
+qualquer navegador;
 o app não envia nenhum dado seu a ela além da chave. O app **extrai da página só os dados do
 mercado (emitente) e dos itens**. Mesmo que a página mostre o CPF do consumidor, o app o ignora e
 não o guarda.
@@ -259,7 +264,7 @@ permite no art. 33.
 |---|---|
 | Dados no aparelho | Até você apagar o app ou apagar o item |
 | Convites de lista | Vencem em 30 minutos e somem sozinhos. Pedidos recusados são apagados na hora |
-| Participação em lista compartilhada | Até o convidado sair, o dono remover, a lista ser excluída ou a conta de um deles ser apagada |
+| Participação em lista compartilhada | Até o convidado sair, o dono remover, o dono sair da casa, a lista ser excluída ou a conta de um deles ser apagada |
 | Estado da assinatura (2.3.1) | Enquanto a conta existir. Ao apagar a conta, é apagado junto |
 | Conta e dados da casa na nuvem | Enquanto a conta existir. Ao apagar a conta, os dados dela são removidos da nuvem e do aparelho (ver seção 8) |
 | Itens, listas e compras que você exclui | Na nuvem, ficam marcados como excluídos (não aparecem mais para ninguém), para a exclusão chegar aos outros aparelhos. Essa marcação permanece guardada até a casa ou a conta ser apagada, e então tudo é removido de vez |
@@ -283,14 +288,23 @@ Pela LGPD (art. 18) você pode:
   - **A conta e tudo que está na nuvem:** pelo app, na aba Você, em "Apagar conta e dados". Isso remove sua conta e os dados ligados a ela e, em seguida, apaga também tudo o que está neste aparelho (listas, itens, compras, preços, foto, preferências e sessão), e o app volta ao começo. Precisa de internet: sem conexão, nada é apagado. Se você é o único
     membro da casa, a casa e seus dados também são apagados. Se há outros membros, a casa continua
     para eles e você sai dela; o que você criou na casa pode permanecer para os outros membros,
-    a menos que você peça a remoção no contato.
+    sem o seu nome nos itens (como em "Sair da casa", abaixo), a menos que você peça a remoção no
+    contato.
   - **Assinatura:** apagar a conta remove o estado da assinatura que guardamos, mas **não cancela a cobrança na
-    loja**. Cancele no Google Play (Assinaturas) antes ou logo depois de apagar a conta.
+    loja**. Cancele no Google Play (Assinaturas) **antes** de apagar a conta; o app avisa isso na confirmação.
   - **Sair da casa:** você pode sair da casa sem apagar a conta. Ao sair, o app oferece
     **levar uma cópia das suas listas** para o seu aparelho; a cópia fica só com você e deixa de
     sincronizar com a casa. Quem está sozinho na casa não sai (para encerrar, apague a casa ou a
     conta). Entrar em uma casa não leva as listas que você já tem; depois de entrar, você escolhe
     quais levar para a casa, uma a uma.
+  - **O que fica na casa quando você sai:** as listas que só você ou pessoas escolhidas viam saem
+    junto com você. As listas da **casa toda** que você criou ficam com a casa, para quem continua
+    lá não perder nada. Nelas, e nos itens que você pôs em qualquer lista da casa, seu nome sai de
+    "adicionado por" e "marcado por": os itens continuam, mas sem autor. Os convidados de fora que
+    você tinha aprovado nessas listas perdem o acesso, e os pedidos e convites delas são apagados.
+    Vale também quando você entra em outra casa por convite, quando o dono da casa remove você e
+    quando você apaga a conta. Se você continua convidado de alguma lista da casa, seu nome segue
+    nos itens dela.
   - **Listas compartilhadas:** convidado sai pelo menu da lista; o dono remove pessoas em "Pessoas
     nesta lista" (ver 2.2.1).
   - **Sem o app, ou se não conseguir pelo app:** siga https://despensa.online/excluir-conta/ ou peça no contato da seção 1.
