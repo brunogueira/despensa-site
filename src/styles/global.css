@@ -354,10 +354,10 @@ a.store:hover { background: var(--primary-strong); border-color: var(--primary-s
 .ap input:focus-visible + label { outline: 3px solid var(--primary); outline-offset: 2px; }
 @media (hover: hover) { .ap input:not(:checked) + label:hover { color: var(--text); } }
 .ap-thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); }
-.ap:has(#ap-android:checked) .ap-thumb { transform: translateX(100%); }
-.so-android { display: none; }
-.how:has(#ap-android:checked) .so-ios { display: none; }
-.how:has(#ap-android:checked) .so-android { display: block; }
+.ap:has(#ap-ios:checked) .ap-thumb { transform: translateX(100%); }
+.so-ios { display: none; }
+.how:has(#ap-ios:checked) .so-android { display: none; }
+.how:has(#ap-ios:checked) .so-ios { display: block; }
 
 /* Os passos. --pt: respiro acima do conteúdo de cada passo; o ponto e o fio se posicionam por ele (o fio vai do ponto até o próximo). */
 .steps { --pt: 0px; list-style: none; margin: 0; padding: 0; }
