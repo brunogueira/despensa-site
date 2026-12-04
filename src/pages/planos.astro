@@ -8,8 +8,7 @@ const precos = [
 ];
 const linhas: [string, string, string][] = [
   ['Pessoas na casa', 'Até 3', 'Até 10'],
-  ['Listas da casa ativas (as arquivadas não contam)', 'Até 5', 'Ilimitadas'],
-  ['Listas só suas ativas, por pessoa', 'Até 5', 'Ilimitadas'],
+  ['Listas ativas por pessoa (as da casa que você criou e as só suas; arquivadas não contam)', 'Até 5', 'Ilimitadas'],
   ['Itens por lista', 'Sem limite', 'Sem limite'],
   ['Convidados de fora por lista', 'Até 5', 'Até 50'],
   ['Leitura de notas fiscais (NFC-e)', 'Ilimitada', 'Ilimitada'],
@@ -20,7 +19,7 @@ const linhas: [string, string, string][] = [
   ['Alertas de preço', 'Não', 'Em breve'],
   ['Exportar suas compras em CSV', 'Tudo', 'Tudo'],
   ['Cor e fundo da lista', '2 cores e 2 fundos', 'Todos (6 cores e 8 fundos)'],
-  ['Tema claro e escuro, VoiceOver e texto grande', 'Sim', 'Sim'],
+  ['Tema claro e escuro, leitor de tela e texto grande', 'Sim', 'Sim'],
   ['Anúncios', 'Nenhum', 'Nenhum'],
 ];
 const promessas = [
@@ -30,12 +29,12 @@ const promessas = [
   { t: 'Sem anúncios.', d: 'Em nenhum plano.' },
 ];
 ---
-<Base title="Planos e preços | Despensa" description="Comece de graça. O plano completo traz histórico de preços completo, comparação com gráficos, mais listas, pessoas e convidados. R$ 9,99 por mês ou R$ 71,99 por ano." path="/planos">
+<Base title="Planos e preços | Despensa" description="Grátis para a casa. O plano completo traz o histórico de preços inteiro, gráficos e mais listas, para a casa toda: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis." path="/planos/">
   <section class="page-head" style="padding-bottom:clamp(40px,6vw,72px)">
     <div class="wrap">
       <h1 class="center">Planos e preços</h1>
       <p class="lead center">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
-      <p class="center"><span class="pill">Em breve nas lojas</span></p>
+      <p class="center"><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
 
       <div class="plans three">
         <div class="card plan">
@@ -60,6 +59,7 @@ const promessas = [
             <li>Comparação entre mercados, com gráficos</li>
             <li>Alertas de preço (em breve)</li>
             <li>Listas ilimitadas, até 10 pessoas por casa e 50 convidados por lista</li>
+            <li>Vale para a casa toda, se qualquer pessoa assinar</li>
           </ul>
         </div>
       </div>
@@ -81,7 +81,8 @@ const promessas = [
         ))}
       </div>
       <p class="center" style="margin-top:20px"><strong>7 dias grátis do plano completo.</strong> Depois, o plano anual (R$ 71,99 por ano). Cancele durante o teste e nada é cobrado.</p>
-      <p class="center muted small">Os preços e as regras do teste grátis serão confirmados nas lojas no lançamento e podem mudar até lá. Quem cancela fica no plano grátis, sem perder nada.</p>
+      <p class="center">Uma assinatura vale para a casa toda: se qualquer pessoa da casa assinar, todo mundo usa o plano completo.</p>
+      <p class="center muted small">Vale o preço que a loja mostra antes de você assinar. A assinatura renova sozinha até você cancelar no Google Play, em Assinaturas. Quem cancela fica no plano grátis, sem perder nada.</p>
     </div>
   </section>
 
@@ -106,15 +107,15 @@ const promessas = [
       <div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
         {promessas.map((i) => <div class="card"><h3>{i.t}</h3><p>{i.d}</p></div>)}
       </div>
-      <p class="after"><a href="/termos">Ler os termos de uso</a> · <a href="/privacidade">Política de privacidade</a></p>
+      <p class="after"><a href="/termos/">Ler os termos de uso</a> · <a href="/privacidade/">Política de privacidade</a></p>
     </div>
   </section>
 
   <section class="cta-sec" style="padding-top:clamp(48px, 6vw, 72px)">
     <div class="wrap">
       <div class="cta-card">
-        <h2>Comece de graça, quando chegar às lojas.</h2>
-        <StoreButtons center />
+        <h2>Comece de graça.</h2>
+        <StoreButtons center onde="planos" />
       </div>
     </div>
   </section>

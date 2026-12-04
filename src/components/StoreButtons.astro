@@ -1,12 +1,18 @@
 ---
-// Quando os apps estiverem nas lojas, troque null pela URL: o botão vira link e o "Em breve" some.
+// Botões das lojas. Com URL, o botão vira link (cheio, na cor da marca) e o "Em breve" some; sem URL, fica tracejado e sem link.
+// Botão próprio, nas cores dos tokens: o selo oficial das lojas tem branco puro, que a marca não usa.
+// onde: de qual ponto da página veio o clique (hero, fim, planos). Vai no referrer da Google Play, que o Play Console
+// mostra em "Aquisição de usuários" (utm_source e utm_campaign). Não usa cookie e não diz nada sobre a pessoa.
+interface Props { center?: boolean; onde?: string }
+const { center = false, onde = 'site' } = Astro.props;
+
 const appStore: string | null = null;
-const googlePlay: string | null = null;
-const { center = false } = Astro.props;
+const googlePlay: string | null = 'https://play.google.com/store/apps/details?id=com.brunogueira.despensa';
+const comOrigem = (url: string) => `${url}&referrer=${encodeURIComponent(`utm_source=despensa.online&utm_campaign=${onde}`)}`;
 const lojas = [
   { nome: 'App Store', pre: 'Baixe na', url: appStore, icone: 'apple' },
-  { nome: 'Google Play', pre: 'Disponível no', url: googlePlay, icone: 'play' },
-];
+  { nome: 'Google Play', pre: 'Disponível no', url: googlePlay && comOrigem(googlePlay), icone: 'play' },
+].sort((a, b) => Number(!a.url) - Number(!b.url)); // as que já têm link vêm primeiro
 ---
 <div class={`stores${center ? ' center-stores' : ''}`}>
   {lojas.map((l) => {

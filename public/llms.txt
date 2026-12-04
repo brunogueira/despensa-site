@@ -1,0 +1,23 @@
+# Despensa
+
+> Lista de compras da casa, compartilhada com quem mora junto, que lê a nota fiscal do mercado (NFC-e) pelo QR, guarda os preços e mostra em qual mercado cada item sai mais barato. App para Android, grátis, sem anúncios. Feito no Brasil, em português.
+
+Fatos em dezembro de 2026 (a fonte é o próprio app; se algo aqui divergir da página, vale a página):
+
+- Plataformas: Android, na Google Play (https://play.google.com/store/apps/details?id=com.brunogueira.despensa). iPhone: ainda não está na App Store, sem data.
+- Lista: a casa toda vê e edita a mesma lista, em tempo real. Várias listas e listas só suas. Convite de uma pessoa de fora para uma lista só (código de 30 minutos, o dono aprova, permissão de ver ou editar).
+- Nota fiscal: lê a NFC-e pelo QR, pelo link ou pela chave. Leitura conferida no Paraná, em Pernambuco, no Rio de Janeiro, no Rio Grande do Sul e em São Paulo. Nos outros estados, o app tenta ler e, se não conseguir, pede uma foto da nota. No Distrito Federal, o Android lê pela consulta da Fazenda, depois de uma verificação de segurança; no iPhone, é por foto.
+- Preços: vêm das notas que a casa lê. Último, menor, maior e média por produto e por mercado, histórico, preço por quilo ou litro e em qual mercado cada item sai mais barato. Na prateleira, o código de barras mostra quanto você pagou da última vez.
+- Conta: dá para usar sem conta, no aparelho. Para dividir com a casa, login com Google.
+- Preço: grátis para a casa (até 3 pessoas, até 5 listas ativas por pessoa, 5 convidados por lista, leitura de notas sem limite, histórico de 3 meses, exportar CSV). Plano completo opcional: R$ 9,99 por mês ou R$ 71,99 por ano (cerca de R$ 6,00 por mês), com 7 dias grátis no anual. A assinatura de qualquer pessoa da casa vale para a casa toda. Nada é apagado ao cancelar.
+- Privacidade: nunca guarda o CPF da nota (é descartado na leitura). Sem anúncios e sem venda de dados. A pessoa pode apagar a conta e tudo nela.
+
+## Páginas
+
+- [Início](https://despensa.online/): o que o app faz e perguntas frequentes
+- [Planos e preços](https://despensa.online/planos/): grátis e completo, lado a lado
+- [Política de Privacidade](https://despensa.online/privacidade/)
+- [Termos de uso](https://despensa.online/termos/)
+- [Excluir conta e dados](https://despensa.online/excluir-conta/)
+
+Contato: despensa.lista@gmail.com
