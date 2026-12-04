@@ -1,6 +1,6 @@
 # Termos de uso da Despensa
 
-Última atualização: 3 de dezembro de 2026
+Última atualização: 4 de dezembro de 2026
 
 Estes termos ficam publicados em https://despensa.online/termos.
 
@@ -22,7 +22,8 @@ Pessoas com 18 anos ou mais, ou menores com autorização de um responsável. A 
 conferida com notas reais do Paraná, de Pernambuco, do Rio de Janeiro, do Rio Grande do Sul e de São Paulo. Nos
 demais estados, o app tenta ler a nota pela página da Fazenda e, se não conseguir, sugere registrar a compra por
 foto. No Distrito Federal, a Fazenda pede uma verificação de segurança: no Android, o app mostra a página, você toca
-em "Continuar" e ele lê a nota (se não der, sugere a foto); no iPhone, a leitura é sempre por foto.
+em "Continuar" e ele lê a nota (se não der, sugere a foto); no iPhone, o app abre a consulta na tela do Safari dentro do app, você
+conclui a verificação, toca em "Continuar" e depois em Compartilhar e em Despensa. A foto da nota continua como alternativa.
 
 ## 3. Sua conta
 

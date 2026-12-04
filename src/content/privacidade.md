@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 3 de dezembro de 2026
+Última atualização: 4 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -176,7 +176,14 @@ estados, o portal da Sefaz Virtual do Rio Grande do Sul, que atende a Fazenda de
 endereço do QR for outro, o app não abre nada e sugere registrar a compra por foto. No Distrito
 Federal, a Fazenda protege a consulta com uma verificação de segurança (da Cloudflare). No Android, o app
 mostra a página da consulta, a verificação passa no seu aparelho, você toca em "Continuar" e o app lê a nota;
-se não der, sugere registrar por foto. No iPhone, a leitura no Distrito Federal é sempre por foto. A Fazenda
+se não der, sugere registrar por foto. No iPhone, o app abre a consulta na tela do Safari dentro do app,
+você conclui a verificação de segurança, toca em "Continuar" e depois em Compartilhar e em Despensa (a extensão
+de compartilhar do app); registrar por foto continua disponível. A extensão entrega ao app apenas os itens
+(descrição, código, quantidade e valores), os totais, o mercado (nome, CNPJ e endereço), as formas de pagamento,
+a data e a chave, direto no seu aparelho, sem servidor intermediário. Ela não lê o quadro do consumidor nem as
+informações de interesse do contribuinte; da página inteira só procura a chave e a data. O CPF e o nome do
+consumidor não fazem parte do que é entregue nem são guardados, e o app recusa o resumo se encontrar algo com
+cara de CPF. A Fazenda
 (e a Cloudflare, que cuida da verificação) recebe essa consulta como receberia de qualquer navegador;
 o app não envia nenhum dado seu a ela além da chave. O app **extrai da página só os dados do
 mercado (emitente) e dos itens**. Mesmo que a página mostre o CPF do consumidor, o app o ignora e
