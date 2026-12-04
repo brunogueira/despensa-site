@@ -11,7 +11,12 @@ import StoreButtons from '../components/StoreButtons.astro';
 
 // Preços, compras e casa: os tópicos de cada bloco (eram os do bento de recursos), em linhas finas (Topicos.astro).
 const topicos = {
-  precos: ['Preço atual por produto e por mercado.', 'Nomes de produtos já limpos, sem aquele código esquisito da nota.'],
+  precos: [
+    'Preço atual por produto e por mercado.',
+    'Na prateleira, aponte a câmera para o código de barras e veja quanto você pagou da última vez.',
+    'Veja em qual mercado a lista inteira sai mais barata, com os preços que você já pagou.',
+    'Nomes de produtos já limpos, sem aquele código esquisito da nota.',
+  ],
   gasto: ['Gasto do mês e histórico de compras.', 'Corrija nomes de mercados e itens quando quiser.'],
   casa: ['Itens agrupados por categoria, com quantidade e unidade.', 'Várias listas: mercado, feira, farmácia, churrasco.', 'Listas só suas, que mais ninguém da casa vê.'],
   convite: ['O código vale por 30 minutos e você aprova quem entra.', 'Permissão só para ver ou também para editar.', 'Quem é convidado não vê as compras, os preços nem os outros itens da casa.'],
@@ -71,7 +76,7 @@ const aparelhos = [
 // Privacidade: a promessa do CPF é o título (e a demonstração da tarja); as outras ficam em texto, cada uma com um ícone de traço.
 const promessas = [
   { t: 'Sem anúncios', d: 'e sem venda de dados.', ic: 'M5 5l14 14M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z' },
-  { t: 'Não rastreamos você', d: 'entre apps, nem neste site.', ic: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4' },
+  { t: 'Não rastreamos você', d: 'entre apps. Neste site, só contamos visitas, sem cookies.', ic: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4' },
   { t: 'Funciona sem internet.', d: 'Seus dados ficam primeiro no seu aparelho.', ic: 'M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M4 4l16 16' },
   { t: 'Apague tudo quando quiser.', d: 'Conta e dados, de uma vez.', ic: 'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3' },
 ];
@@ -81,8 +86,10 @@ const perguntas: { q: string; a: string; link?: { antes: string; texto: string; 
   { q: 'Tem para iPhone?', a: 'Ainda não. Hoje a Despensa está na Google Play, para Android. A versão para iPhone ainda não tem data na App Store.' },
   { q: 'Preciso de conta?', a: 'Não para começar: a lista, a leitura da nota e os preços funcionam sem conta, no seu celular. Para dividir a lista com a casa e convidar pessoas, entre com a sua conta Google.' },
   { q: 'Custa algo?', a: 'Para a casa, não: lista, convites e leitura de notas sem limite são grátis, sem anúncios. O plano completo é opcional: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis no anual. Se uma pessoa da casa assina, a casa toda usa.', link: { antes: 'Veja', texto: 'planos e preços', href: '/planos/' } },
+  { q: 'De onde vêm os preços?', a: 'Das notas que a sua casa lê. O QR da nota leva à consulta pública da Fazenda do estado, e o app guarda os itens e os valores que vocês pagaram, mercado por mercado.' },
   { q: 'Quem vê minha lista?', a: 'Só quem mora na sua casa e quem você convidar, e convidados veem só a lista escolhida.' },
   { q: 'O CPF da nota fica guardado?', a: 'Nunca. Ele é descartado na leitura.' },
+  { q: 'Como apago minha conta?', a: 'Pelo app, em Você, Conta, Apagar conta e dados. Sem o app, peça por e-mail.', link: { antes: 'O passo a passo está em', texto: 'Excluir conta e dados', href: '/excluir-conta/' } },
 ];
 // Dados estruturados: o app (Android, grátis), quem faz, o site e as perguntas desta página (o mesmo texto que aparece nelas).
 // Sem nota, avaliação nem número de usuários: não temos e não inventamos.
@@ -306,7 +313,7 @@ const ld = {
       <div class="precos-cab">
         <span class="eyebrow">Histórico de preços</span>
         <h2 id="precos-h">O&nbsp;arroz <em>subiu?</em></h2>
-        <p class="sub">{junta('Cada nota alimenta o histórico. Veja a tendência de cada produto e em qual mercado ele sai mais barato.')}</p>
+        <p class="sub">{junta('Veja a tendência de cada produto, o preço por quilo ou litro e em qual mercado ele sai mais barato.')}</p>
       </div>
       <div class="precos-ficha"><FichaPreco /></div>
       <Topicos class="precos-top" itens={topicos.precos.map(junta)} />
