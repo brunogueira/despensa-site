@@ -1,26 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
+import Recibo from '../components/Recibo.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 
-const precos = [
-  { nome: 'Mensal', valor: 'R$ 9,99', per: 'por mês', nota: 'Para experimentar, sem compromisso longo.' },
-  { nome: 'Anual', valor: 'R$ 71,99', per: 'por ano', nota: 'Cerca de R$ 6,00 por mês. 40% de desconto sobre o mensal.', destaque: true },
+// Página de planos (brunogueira/despensa#779; docs/planos/proposta.md, direção A com a linha do tempo "Como começa" da direção C).
+// Os valores dos recibos são os da home (src/pages/index.astro): mude lá e aqui juntos. Nada de preço, limite ou promessa a mais.
+const gratis = {
+  id: 'plano-gratis', nome: 'Grátis', sub: 'Para a casa se apaixonar.', marca: true,
+  itens: [['Pessoas na casa', 'até 3'], ['Listas ativas', 'até 5'], ['Convidados por lista', 'até 5'], ['Leitura de notas', 'sem limite'], ['Histórico de preços', '3 meses'], ['Exportar em CSV', 'tudo']],
+  total: { rotulo: 'Total', valor: 'R$ 0,00' },
+} as const;
+const completo = {
+  id: 'plano-completo', nome: 'Completo', sub: 'Tudo do plano grátis, e mais.',
+  itens: [['Vale para', 'a casa toda'], ['Pessoas na casa', 'até 10'], ['Listas ativas', 'ilimitadas'], ['Convidados por lista', 'até 50'], ['Histórico de preços', 'completo'], ['Comparar mercados', 'com gráficos'], ['Alertas de preço', 'em breve']],
+} as const;
+
+// "Como começa": a ordem dos fatos de cada forma de pagar. Sem aviso ou lembrete antes da cobrança: isso não é prometido.
+const comeca = {
+  anual: [
+    ['Hoje', 'Começam os 7 dias grátis do plano completo.'],
+    ['Até o fim do teste', 'Cancele quando quiser e nada é cobrado.'],
+    ['Depois dos 7 dias', 'Cobra o plano anual, R$ 71,99 por ano. Renova sozinho até você cancelar no Google Play, em Assinaturas.'],
+  ],
+  mensal: [
+    ['Ao assinar', 'Cobra o plano mensal, R$ 9,99. O teste de 7 dias grátis é do plano anual.'],
+    ['Todo mês', 'Renova sozinho até você cancelar no Google Play, em Assinaturas.'],
+    ['Ao cancelar', 'O plano completo segue até o fim do mês já pago e depois volta ao grátis, sem perder nada.'],
+  ],
+} as const;
+
+// O que muda do grátis para o completo (recurso, explicação, grátis, completo) e o que é igual nos dois (recurso, valor).
+// São as 14 linhas da tabela antiga, separadas: as 7 que mudam e as 7 iguais.
+const muda: [string, string | null, string, string][] = [
+  ['Pessoas na casa', null, 'até 3', 'até 10'],
+  ['Listas ativas por pessoa', 'As da casa que você criou e as só suas; arquivadas não contam.', 'até 5', 'ilimitadas'],
+  ['Convidados de fora por lista', null, 'até 5', 'até 50'],
+  ['Histórico de preços', null, 'últimos 3 meses', 'completo'],
+  ['Tendência e comparação entre mercados', null, 'resumo (melhor preço recente)', 'completa, com gráficos'],
+  ['Alertas de preço', null, 'não', 'em breve'],
+  ['Cor e fundo da lista', null, '2 cores e 2 fundos', 'todos (6 cores e 8 fundos)'],
 ];
-const linhas: [string, string, string][] = [
-  ['Pessoas na casa', 'Até 3', 'Até 10'],
-  ['Listas ativas por pessoa (as da casa que você criou e as só suas; arquivadas não contam)', 'Até 5', 'Ilimitadas'],
-  ['Itens por lista', 'Sem limite', 'Sem limite'],
-  ['Convidados de fora por lista', 'Até 5', 'Até 50'],
-  ['Leitura de notas fiscais (NFC-e)', 'Ilimitada', 'Ilimitada'],
-  ['Compras e gasto do mês', 'Sim', 'Sim'],
-  ['Preço atual por produto e por mercado', 'Sim', 'Sim'],
-  ['Histórico de preços', 'Últimos 3 meses', 'Completo'],
-  ['Tendência e comparação entre mercados', 'Resumo (melhor preço recente)', 'Completa, com gráficos'],
-  ['Alertas de preço', 'Não', 'Em breve'],
-  ['Exportar suas compras em CSV', 'Tudo', 'Tudo'],
-  ['Cor e fundo da lista', '2 cores e 2 fundos', 'Todos (6 cores e 8 fundos)'],
-  ['Tema claro e escuro, leitor de tela e texto grande', 'Sim', 'Sim'],
-  ['Anúncios', 'Nenhum', 'Nenhum'],
+const igual: [string, string][] = [
+  ['Itens por lista', 'sem limite'],
+  ['Leitura de notas fiscais (NFC-e)', 'ilimitada'],
+  ['Compras e gasto do mês', 'sim'],
+  ['Preço atual por produto e por mercado', 'sim'],
+  ['Exportar suas compras em CSV', 'tudo'],
+  ['Tema claro e escuro, leitor de tela e texto grande', 'sim'],
+  ['Anúncios', 'nenhum'],
 ];
 const promessas = [
   { t: 'Nada é apagado.', d: 'Se você passar do limite ou cancelar, tudo continua visível. Só deixa de poder criar mais.' },
@@ -28,95 +55,126 @@ const promessas = [
   { t: 'Ler nota não tem limite.', d: 'É o coração da Despensa, e fica livre no plano grátis.' },
   { t: 'Sem anúncios.', d: 'Em nenhum plano.' },
 ];
+const check = 'M5 12.5l4.5 4.5L19 7.5';
 ---
-<Base title="Planos e preços | Despensa" description="Grátis para a casa. O plano completo traz o histórico de preços inteiro, gráficos e mais listas, para a casa toda: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis." path="/planos/">
-  <section class="page-head" style="padding-bottom:clamp(40px,6vw,72px)">
-    <div class="wrap">
-      <h1 class="center">Planos e preços</h1>
-      <p class="lead center">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
-      <p class="center"><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
-
-      <div class="plans three">
-        <div class="card plan">
-          <h2 class="h3">Grátis</h2>
-          <p class="price-big">R$ 0</p>
-          <p class="muted">Para a casa se apaixonar.</p>
-          <ul class="check">
-            <li>Lista compartilhada com até 3 pessoas</li>
-            <li>Até 5 listas ativas e 5 convidados por lista</li>
-            <li>Leitura de notas sem limite</li>
-            <li>Histórico dos últimos 3 meses</li>
-            <li>Exportar tudo em CSV</li>
-          </ul>
+<Base title="Planos e preços | Despensa" description="Grátis para a casa. O plano completo traz o histórico de preços inteiro, gráficos e mais listas, para a casa toda: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis." path="/planos/" italico>
+  {/* Cabeça curta e o alternador: dois rádios nativos (setas trocam). A troca do que aparece é só CSS (:has, em global.css, "/planos"):
+       só o texto do modo escolhido fica na tela e na leitura. Sem :has, os dois aparecem juntos, o que continua correto. */}
+  <section class="page-head planos-cab">
+    <div class="wrap center">
+      <span class="eyebrow">Planos</span>
+      <h1>Planos e <em>preços</em></h1>
+      <p class="lead">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
+      <p class="pill-p"><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
+      <fieldset class="escolha">
+        <legend>Plano completo, pagando</legend>
+        <div class="ap">
+          <input type="radio" name="pagamento" id="pg-mensal" value="mensal" /><label for="pg-mensal">Mensal</label>
+          <input type="radio" name="pagamento" id="pg-anual" value="anual" checked /><label for="pg-anual">Anual</label>
+          <span class="ap-thumb" aria-hidden="true"></span>
         </div>
-        <div class="card plan full">
-          <h2 class="h3">Completo</h2>
-          <p class="price-big">a partir de R$ 6,00<small> por mês</small></p>
-          <p class="muted">No plano anual (R$ 71,99 por ano).</p>
-          <ul class="check">
-            <li>Tudo do plano grátis</li>
-            <li>Histórico de preços completo</li>
-            <li>Comparação entre mercados, com gráficos</li>
-            <li>Alertas de preço (em breve)</li>
-            <li>Listas ilimitadas, até 10 pessoas por casa e 50 convidados por lista</li>
-            <li>Vale para a casa toda, se qualquer pessoa assinar</li>
-          </ul>
-        </div>
-      </div>
+      </fieldset>
     </div>
   </section>
 
-  <section class="band">
+  {/* Os dois recibos da home. O pé do Completo (e o carimbo do teste) troca com o alternador. */}
+  <section class="planos-recibos" aria-labelledby="recibos-h">
     <div class="wrap">
-      <h2 class="center">Plano completo: escolha como pagar</h2>
-      <div class="prices">
-        {precos.map((p) => (
-          <div class={`card price${p.destaque ? ' best' : ''}`}>
-            {p.destaque && <span class="pill sm">Melhor preço</span>}
-            <h3>{p.nome}</h3>
-            <p class="price-big">{p.valor}</p>
-            <p class="muted small" style="margin:0">{p.per}</p>
-            <p class="small" style="margin:12px 0 0">{p.nota}</p>
+      <h2 class="sr" id="recibos-h">Os dois planos</h2>
+      <div class="recibos">
+        <Recibo {...gratis} />
+        <Recibo {...completo}>
+          <p slot="carimbo" class="carimbo so-anual">7 dias grátis</p>
+          <div class="so-anual">
+            <p class="sum"><span>Cobrado uma vez por ano</span><span>R$ 71,99</span></p>
+            <p class="tot"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 6,00</b></p>
+            <p class="pe">40% a menos que o mensal.</p>
           </div>
-        ))}
-      </div>
-      <p class="center" style="margin-top:20px"><strong>7 dias grátis do plano completo.</strong> Depois, o plano anual (R$ 71,99 por ano). Cancele durante o teste e nada é cobrado.</p>
-      <p class="center">Uma assinatura vale para a casa toda: se qualquer pessoa da casa assinar, todo mundo usa o plano completo.</p>
-      <p class="center muted small">Vale o preço que a loja mostra antes de você assinar. A assinatura renova sozinha até você cancelar no Google Play, em Assinaturas. Quem cancela fica no plano grátis, sem perder nada.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="center">Compare os planos</h2>
-      <div>
-        <table class="compare">
-          <caption class="sr">Comparação entre o plano grátis e o plano completo</caption>
-          <thead><tr><th scope="col">Recurso</th><th scope="col">Grátis</th><th scope="col">Completo</th></tr></thead>
-          <tbody>
-            {linhas.map(([r, g, c]) => <tr><th scope="row">{r}</th><td data-label="Grátis">{g}</td><td data-label="Completo">{c}</td></tr>)}
-          </tbody>
-        </table>
+          <div class="so-mensal">
+            <p class="sum"><span>Cobrado todo mês</span><span>R$ 9,99</span></p>
+            <p class="tot"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 9,99</b></p>
+            <p class="pe">O teste de 7 dias grátis é do plano anual.</p>
+          </div>
+        </Recibo>
       </div>
     </div>
   </section>
 
-  <section class="privacy">
+  {/* Como começa: a linha do tempo do modo escolhido. A casa toda e o preço da loja ficam embaixo, valendo para os dois modos. */}
+  <section class="comeca" aria-labelledby="comeca-h">
     <div class="wrap">
-      <div class="sec-head"><h2>Nossa promessa, em qualquer plano</h2></div>
-      <div class="pgrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-        {promessas.map((i) => <div class="card"><h3>{i.t}</h3><p>{i.d}</p></div>)}
-      </div>
-      <p class="after"><a href="/termos/">Ler os termos de uso</a> · <a href="/privacidade/">Política de privacidade</a></p>
+      <h2 id="comeca-h">Como <em>começa</em></h2>
+      <p class="comeca-modo"><span class="so-anual">No plano anual</span><span class="so-mensal">No plano mensal</span></p>
+      {(['anual', 'mensal'] as const).map((modo) => (
+        <ol class={`linha so-${modo}`}>
+          {comeca[modo].map(([quando, oque]) => (
+            <li><span class="ponto" aria-hidden="true"></span><b class="quando">{quando}</b><p>{oque}</p></li>
+          ))}
+        </ol>
+      ))}
+      <ul class="comeca-mais">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.8.8 3 2.5 3 5.6" /></svg>
+          <p><b>Uma assinatura vale para a casa toda.</b> Se qualquer pessoa da casa assinar, todo mundo usa o plano completo.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" /></svg>
+          <p><b>Vale o preço que a loja mostra</b> antes de você assinar. Quem cancela segue no completo até o fim do período pago e depois volta ao grátis, sem perder nada.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="cta-sec" style="padding-top:clamp(48px, 6vw, 72px)">
+  {/* O que muda: só as linhas diferentes, numa tabela (role=table). No celular, o nome em cima e os dois valores lado a lado, cada um
+       com "Grátis" ou "Completo" antes (fora da leitura: o leitor de tela já anuncia o cabeçalho da coluna, que fica fora da tela). */}
+  <section class="muda" aria-labelledby="muda-h">
     <div class="wrap">
-      <div class="cta-card">
-        <h2>Comece de graça.</h2>
-        <StoreButtons center onde="planos" />
+      <h2 id="muda-h">O que muda ao <em>assinar</em></h2>
+      <div class="nota-plana">
+        <div class="paper">
+          <div class="tb" role="table" aria-labelledby="muda-h">
+            <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+            {muda.map(([r, ex, g, c]) => (
+              <div class="tb-r" role="row">
+                <span class="tb-l" role="rowheader">{r}{ex && <small>{ex}</small>}</span>
+                <span class="tb-g" role="cell"><span class="tb-k" aria-hidden="true">Grátis</span>{g}</span>
+                <span class="tb-c" role="cell"><span class="tb-k" aria-hidden="true">Completo</span>{c}</span>
+              </div>
+            ))}
+          </div>
+          <h3 class="sub" id="igual-h">Igual nos dois planos</h3>
+          <ul class="igual" aria-labelledby="igual-h">
+            {igual.map(([r, v]) => (
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={check} /></svg><span>{r}</span><b>{v}</b></li>
+            ))}
+          </ul>
+        </div>
       </div>
+    </div>
+  </section>
+
+  {/* Promessas: o pé de uma nota só, no lugar dos quatro cartões. */}
+  <section class="prom" aria-labelledby="prom-h">
+    <div class="wrap">
+      <div class="nota-plana">
+        <div class="paper">
+          <h2 id="prom-h" class="sub">Em qualquer plano</h2>
+          <ul class="prom-l">
+            {promessas.map((i) => (
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={check} /></svg><p><b>{i.t}</b> {i.d}</p></li>
+            ))}
+          </ul>
+          <p class="legal"><a href="/termos/">Ler os termos de uso</a> <a href="/privacidade/">Política de privacidade</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* Chamada final aberta, como a da home (.fim): o picote da nota, sem cartão. */}
+  <section class="fim" aria-labelledby="fim-h">
+    <div class="wrap fim-grid">
+      <h2 id="fim-h">Comece <em>de&nbsp;graça.</em></h2>
+      <StoreButtons onde="planos" />
     </div>
   </section>
 </Base>
