@@ -8,16 +8,6 @@ import Tela from '../components/Tela.astro';
 import Topicos from '../components/Topicos.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Despensa',
-  operatingSystem: 'iOS, Android',
-  applicationCategory: 'LifestyleApplication',
-  description: 'Compre melhor. Escaneie a nota, a Despensa guarda os preços. Lista de compras da casa que lê a nota fiscal.',
-  url: 'https://despensa.online/',
-  inLanguage: 'pt-BR',
-};
 
 // Preços, compras e casa: os tópicos de cada bloco (eram os do bento de recursos), em linhas finas (Topicos.astro).
 const topicos = {
@@ -94,10 +84,35 @@ const perguntas: { q: string; a: string; link?: { antes: string; texto: string; 
   { q: 'Quem vê minha lista?', a: 'Só quem mora na sua casa e quem você convidar, e convidados veem só a lista escolhida.' },
   { q: 'O CPF da nota fica guardado?', a: 'Nunca. Ele é descartado na leitura.' },
 ];
+// Dados estruturados: o app (Android, grátis), quem faz, o site e as perguntas desta página (o mesmo texto que aparece nelas).
+// Sem nota, avaliação nem número de usuários: não temos e não inventamos.
+const site = 'https://despensa.online';
+const play = 'https://play.google.com/store/apps/details?id=com.brunogueira.despensa';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': `${site}/#org`, name: 'Despensa', url: `${site}/`,
+      logo: `${site}/apple-touch-icon.png`, email: 'despensa.lista@gmail.com',
+    },
+    { '@type': 'WebSite', '@id': `${site}/#site`, name: 'Despensa', url: `${site}/`, inLanguage: 'pt-BR', publisher: { '@id': `${site}/#org` } },
+    {
+      '@type': 'SoftwareApplication', name: 'Despensa: lista de compras', url: `${site}/`, installUrl: play,
+      operatingSystem: 'Android', applicationCategory: 'ShoppingApplication', inLanguage: 'pt-BR',
+      description: 'Lista de compras da casa, compartilhada com quem mora junto, que lê a nota fiscal (NFC-e) pelo QR, guarda os preços e mostra em qual mercado cada item sai mais barato.',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+      publisher: { '@id': `${site}/#org` },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: perguntas.map((p) => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.link ? `${p.a} ${p.link.antes} ${p.link.texto}: ${site}${p.link.href}` : p.a } })),
+    },
+  ],
+};
 ---
 <Base
-  title="Despensa: compre melhor, a lista de compras da casa que lê a nota fiscal"
-  description="Compre melhor. Escaneie a nota, a Despensa guarda os preços e mostra onde cada item sai mais barato. Lista de compras da casa que lê a nota fiscal, para iPhone, com Android a caminho."
+  title="Despensa: lista de compras da casa que lê a nota fiscal"
+  description="Lista de compras para quem mora junto. Escaneie a nota fiscal e a Despensa guarda os preços e mostra onde cada item sai mais barato. Grátis no Android."
   jsonLd={ld}
   italico
 >
@@ -347,7 +362,7 @@ const perguntas: { q: string; a: string; link?: { antes: string; texto: string; 
             </li>
           ))}
         </ul>
-        <p class="after">Veja a <a href="/privacidade">Política de Privacidade</a>.</p>
+        <p class="after">Veja a <a href="/privacidade/">Política de Privacidade</a>.</p>
       </div>
     </div>
   </section>
@@ -360,7 +375,7 @@ const perguntas: { q: string; a: string; link?: { antes: string; texto: string; 
       <div class="recibos">
         {planos.map((p) => <Recibo {...p} sub={junta(p.sub)} />)}
       </div>
-      <p class="planos-mais"><a class="link-btn" href="/planos">Ver planos e preços</a></p>
+      <p class="planos-mais"><a class="link-btn" href="/planos/">Ver planos e preços</a></p>
     </div>
   </section>
 
