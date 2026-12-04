@@ -130,8 +130,8 @@ img, svg { max-width: 100%; }
 a { color: var(--primary); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: 12px; top: -60px; background: var(--primary); color: var(--on-primary); padding: 10px 16px; border-radius: var(--r-sm); z-index: 30; }
-.skip:focus { top: 12px; }
+.skip { position: absolute; left: 12px; top: 12px; transform: translateY(-150%); background: var(--primary); color: var(--on-primary); padding: 10px 16px; border-radius: var(--r-sm); z-index: 30; }
+.skip:focus { transform: translateY(0); }
 .wrap { width: var(--wrap); margin-inline: auto; }
 
 /* Títulos em serifa; corpo e interface seguem na fonte do sistema. Escala da proposta (docs/lp-premium/proposta.md, seção 2):
