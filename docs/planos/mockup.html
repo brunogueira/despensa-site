@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Despensa: proposta da página de planos (cartão 779)</title>
+<meta name="color-scheme" content="light dark" />
+<style>
+/* Fraunces do próprio site (public/fonts). O mockup fica em docs/planos/, por isso o caminho relativo. */
+@font-face { font-family: "Fraunces"; src: url("../../public/fonts/fraunces-500-latin.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../../public/fonts/fraunces-400-italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* Tokens: os de src/styles/global.css, sem acréscimo. Nenhum branco puro. */
+:root {
+  color-scheme: light dark;
+  --bg: #f3f1ec; --surface: #eae7e0; --card: #efece6;
+  --text: #22302b; --text-2: #5b5a50;
+  --primary: #437059; --primary-strong: #365b48; --on-primary: #f3f1ec; --primary-soft: #d6e4dc;
+  --divider: rgba(34, 48, 43, 0.14); --shadow: rgba(34, 48, 43, 0.18); --shadow-soft: rgba(34, 48, 43, 0.1);
+  --paper: #faf7ef; --paper-ink: #2a2d27; --paper-mute: #6b675b; --marker: #ead98f; --paper-accent: #437059;
+  --r-sm: 10px; --r-md: 14px; --r-lg: 20px;
+  --gutter: 16px; --wrap: min(1120px, 100% - 2 * var(--gutter));
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --serif: "Fraunces", ui-serif, "New York", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191712; --surface: #26231d; --card: #1f1c17; --text: #efeadf; --text-2: #b3ac9b;
+    --primary: #92c3a5; --primary-strong: #a9d3b9; --on-primary: #191712; --primary-soft: #2b3a31;
+    --divider: rgba(239, 234, 223, 0.16); --shadow: rgba(0, 0, 0, 0.5); --shadow-soft: rgba(0, 0, 0, 0.3);
+    --paper: #e4dfd0; --paper-ink: #23251f; --paper-mute: #625e52; --marker: #cdb871; --paper-accent: #365b48;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191712; --surface: #26231d; --card: #1f1c17; --text: #efeadf; --text-2: #b3ac9b;
+  --primary: #92c3a5; --primary-strong: #a9d3b9; --on-primary: #191712; --primary-soft: #2b3a31;
+  --divider: rgba(239, 234, 223, 0.16); --shadow: rgba(0, 0, 0, 0.5); --shadow-soft: rgba(0, 0, 0, 0.3);
+  --paper: #e4dfd0; --paper-ink: #23251f; --paper-mute: #625e52; --marker: #cdb871; --paper-accent: #365b48;
+}
+:root[data-theme="light"] { color-scheme: light; }
+@media (min-width: 600px) { :root { --gutter: 24px; } }
+@media (min-width: 1200px) { :root { --gutter: 32px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.55 var(--font); text-wrap: pretty; }
+img, svg { max-width: 100%; }
+a { color: var(--primary); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+.wrap.narrow { max-width: 760px; }
+.center { text-align: center; }
+.muted { color: var(--text-2); } .small { font-size: .9rem; }
+h1, h2, h3, h4 { margin: 0 0 .5em; text-wrap: balance; overflow-wrap: break-word; font-family: var(--serif); font-weight: 500; }
+h1 { font-size: clamp(2.75rem, 1.2rem + 6vw, 5.5rem); line-height: .95; letter-spacing: -0.03em; }
+h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); line-height: 1.05; letter-spacing: -0.03em; }
+h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--primary); letter-spacing: -0.035em; }
+p { margin: 0 0 1em; }
+.lead { font-size: clamp(1.15rem, 1rem + .7vw, 1.4rem); line-height: 1.45; color: var(--text-2); text-wrap: balance; max-width: 52ch; }
+.center .lead { margin-inline: auto; }
+.eyebrow { display: block; margin: 0 0 12px; font-size: .8125rem; font-weight: 700; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.pill { display: inline-block; background: var(--primary-soft); color: var(--text); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+section { padding-block: clamp(40px, 6vw, 72px); }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* Faixa do mockup (não faz parte da proposta) */
+.barra { background: var(--surface); border-bottom: 1px dashed var(--divider); font-size: .85rem; }
+.barra[hidden] { display: none; }
+.barra-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 10px; }
+.barra-t { margin: 0; color: var(--text-2); flex: 1 1 260px; }
+.barra-a { display: flex; flex-wrap: wrap; gap: 6px; }
+.barra-a button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--divider); background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.barra-a button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+/* Cabeçalho e rodapé, como o do site */
+header.top { border-bottom: 1px solid var(--divider); background: var(--bg); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+.brand svg { width: 24px; height: auto; color: var(--primary); }
+.top-acoes { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+nav.main { display: flex; }
+nav.main a { color: var(--text); text-decoration: none; padding: 10px 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--r-sm); font-weight: 500; }
+@media (max-width: 639px) { nav.main a.hide-sm { display: none; } }
+.tema-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--text); cursor: pointer; }
+.tema-btn svg { width: 22px; height: 22px; }
+footer.site { border-top: 1px solid var(--divider); padding: 28px 0; }
+
+/* Alternador mensal/anual: dois rádios nativos (setas trocam), alvo de 44 px, polegar que desliza. Sem JS. */
+.escolha { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 28px; }
+.escolha.esq { align-items: flex-start; }
+.escolha-t { font: 600 .75rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); }
+.ap { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 260px); margin: 0; padding: 4px; border: 1px solid var(--divider); border-radius: 999px; background: var(--card); box-shadow: 0 1px 2px var(--shadow-soft); }
+.ap input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.ap label { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-weight: 650; color: var(--text-2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ap input:checked + label { color: var(--on-primary); }
+.ap input:focus-visible + label { outline: 3px solid var(--primary); outline-offset: 2px; }
+.ap-thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); }
+.ap:has(input[value="anual"]:checked) .ap-thumb { transform: translateX(100%); }
+.dir:has(input[value="mensal"]:checked) .so-anual, .dir:has(input[value="anual"]:checked) .so-mensal { display: none; }
+
+/* Nota fiscal (a de Recibo.astro e global.css) */
+.receipt { position: relative; width: 292px; }
+.rshadow { position: absolute; inset: 0; background: var(--paper); filter: drop-shadow(0 22px 22px var(--shadow)) drop-shadow(0 2px 3px var(--shadow-soft)); }
+.paper { position: relative; background: var(--paper); color: var(--paper-ink); padding: 22px 20px 26px; font: 500 13px/1.4 var(--mono); letter-spacing: .02em; }
+.paper::after, .rshadow::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 9px; background: var(--paper); -webkit-mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 18px 100%; mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 18px 100%; }
+.paper-flat { position: relative; filter: drop-shadow(0 18px 20px var(--shadow)) drop-shadow(0 2px 3px var(--shadow-soft)); margin-bottom: 12px; }
+.paper .hd { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px; row-gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed color-mix(in srgb, var(--paper-ink) 28%, transparent); margin-bottom: 12px; }
+.paper .hd > div { flex: 1 1 auto; min-width: 0; }
+.paper .glyph { width: 20px; height: auto; margin-top: 4px; color: var(--paper-accent); flex: none; }
+.paper .hd h3 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 1.75rem); line-height: 1; letter-spacing: -0.02em; }
+.paper .hd small { display: block; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--paper-mute); }
+.paper .carimbo { flex: none; margin: 2px 2px 0 0; padding: 4px 9px; border: 2px solid currentColor; border-radius: 4px; color: var(--paper-accent); font: 700 11.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-8deg); }
+.paper .pr { position: relative; z-index: 0; isolation: isolate; font-weight: 700; font-variant-numeric: tabular-nums; padding-inline: 2px; }
+.paper .mk { position: absolute; inset: 1px -3px; background: var(--marker); z-index: -1; border-radius: 2px; opacity: .85; }
+.paper .sum { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 2px 0; color: var(--paper-mute); font-variant-numeric: tabular-nums; }
+.paper .tot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2px 12px; margin: 0; padding-top: 6px; font-size: 14px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.paper .tot > span, .paper .tot .pr { white-space: nowrap; }
+.paper .tot .pr { margin-left: auto; font-size: 22px; letter-spacing: 0; }
+.paper .tot small { font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: .02em; color: var(--paper-mute); }
+.itens { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px dashed color-mix(in srgb, var(--paper-ink) 28%, transparent); }
+.itens div { display: grid; grid-template-columns: auto minmax(12px, 1fr) auto; align-items: end; gap: 0 6px; padding: 4px 0; }
+.itens div::after { content: ""; grid-area: 1 / 2; border-bottom: 1px dotted var(--paper-mute); transform: translateY(-4px); }
+.itens dt { grid-area: 1 / 1; } .itens dd { grid-area: 1 / 3; margin: 0; font-weight: 700; white-space: nowrap; }
+.paper .nota-pe { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: var(--paper-mute); }
+.paper .sub { margin: 18px 0 6px; padding-top: 14px; border-top: 1px dashed color-mix(in srgb, var(--paper-ink) 28%, transparent); font: 700 11.5px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-accent); }
+.paper .mono-h { margin: 0 0 8px; font: 700 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-accent); }
+.paper .ck { width: 16px; height: 16px; margin-top: 3px; color: var(--paper-accent); stroke-width: 2.4; }
+.igual { list-style: none; margin: 0; padding: 0; }
+.igual li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; padding: 4px 0; }
+.igual b { white-space: nowrap; }
+.prom-l { list-style: none; margin: 0; padding: 0; }
+.prom-l li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; padding: 5px 0; }
+.prom-l p { margin: 0; color: var(--paper-mute); }
+.prom-l strong { color: var(--paper-ink); }
+.legal { margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed color-mix(in srgb, var(--paper-ink) 28%, transparent); font-size: 12px; }
+.paper .legal a { color: var(--paper-accent); display: inline-flex; align-items: center; min-height: 44px; }
+.totais .tot { padding: 8px 0; border-bottom: 1px dotted var(--paper-mute); }
+.totais .tot:last-of-type { border-bottom: 0; }
+
+/* Comparação: só o que muda. No celular cada recurso é um bloco (nome em cima, grátis e completo lado a lado); no desktop vira tabela. */
+.tb-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tb-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 12px; padding: 10px 0; border-bottom: 1px dotted var(--paper-mute); }
+.tb-r:last-child { border-bottom: 0; }
+.tb-l { grid-column: 1 / -1; font-weight: 700; }
+.tb-l small { display: block; margin-top: 2px; font-weight: 500; font-size: 12px; color: var(--paper-mute); }
+.tb-g::before, .tb-c::before { content: attr(data-l); display: block; font: 700 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-mute); }
+.tb-c { padding: 3px 8px 5px; border-radius: 4px; background: color-mix(in srgb, var(--marker) 42%, transparent); font-weight: 700; }
+.tb-c::before { color: var(--paper-accent); }
+@media (min-width: 640px) {
+  .tb-h { position: static; width: auto; height: auto; overflow: visible; clip: auto; display: grid; grid-template-columns: minmax(0, 1fr) 170px 200px; gap: 0 14px; padding: 0 0 6px; font: 700 10.5px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-mute); border-bottom: 1px dashed color-mix(in srgb, var(--paper-ink) 28%, transparent); }
+  .tb-h .c { color: var(--paper-accent); padding-left: 8px; }
+  .tb-r { grid-template-columns: minmax(0, 1fr) 170px 200px; gap: 0 14px; align-items: baseline; }
+  .tb-l { grid-column: auto; }
+  .tb-g::before, .tb-c::before { display: none; }
+}
+
+/* Cabeças */
+.head { padding-block: clamp(40px, 7vw, 80px) clamp(24px, 4vw, 40px); }
+.head .pill { margin-top: 4px; }
+.recibos-sec { padding-top: clamp(24px, 4vw, 40px); }
+.recibos { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 48px; }
+@media (min-width: 760px) { .recibos { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; justify-items: stretch; align-items: start; gap: clamp(32px, 5vw, 64px); } }
+.recibo { width: min(100%, 360px); transform: rotate(-1deg); }
+.recibos .recibo + .recibo { transform: rotate(1deg); }
+.avisos { list-style: none; display: grid; gap: 20px; margin: 56px auto 0; padding: 0; max-width: 980px; }
+@media (min-width: 900px) { .avisos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.avisos li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; color: var(--text-2); }
+.avisos .ic { color: var(--primary); margin-top: 2px; }
+.avisos p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.avisos strong { color: var(--text); }
+.muda { padding-top: clamp(24px, 4vw, 40px); }
+.muda h2 { text-align: center; margin-bottom: 28px; }
+@media (min-width: 640px) {
+  .nota-unica .paper, .muda .paper-flat > .paper, .foot-nota > .paper { padding: 28px 32px 34px; font-size: 14px; }
+}
+
+/* Direção B: uma nota só */
+.nota-sec { padding-top: 24px; }
+.nota-unica { width: 100%; }
+@media (min-width: 760px) { .nota-unica { transform: rotate(-.5deg); } }
+.nota-unica .hd h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2rem); }
+
+/* Direção C: escolha primeiro */
+.c-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; align-items: center; }
+@media (min-width: 960px) { .c-grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 72px; } }
+.c-txt .lead { max-width: 40ch; }
+.c-recibo { justify-self: center; transform: rotate(1deg); width: min(100%, 400px); }
+.c-recibo .tot { padding-top: 4px; }
+.c-recibo .tot .pr { font-size: 26px; }
+.linha { list-style: none; margin: 0; padding: 0; }
+.linha li { position: relative; padding: 0 0 16px 28px; }
+.linha li:last-child { padding-bottom: 0; }
+.linha li::before { content: ""; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--paper-accent); background: var(--paper); }
+.linha li:first-child::before { background: var(--paper-accent); }
+.linha li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 22px; bottom: 2px; width: 0; border-left: 2px dotted var(--paper-mute); }
+.linha .dia { display: block; font: 700 11.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--paper-accent); }
+.linha p { margin: 2px 0 0; }
+.grupos { display: grid; gap: 14px; }
+details.grp { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: var(--r-md); padding: 0 18px 8px; font: 500 13px/1.4 var(--mono); letter-spacing: .02em; box-shadow: 0 10px 18px -12px var(--shadow), 0 1px 2px var(--shadow-soft); }
+details.grp summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font: 700 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper-accent); }
+details.grp summary::-webkit-details-marker { display: none; }
+details.grp summary::after { content: ""; flex: none; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
+details.grp[open] summary::after { transform: rotate(225deg); }
+details.grp summary:focus-visible { outline-offset: 2px; }
+@media (min-width: 640px) { details.grp { padding-inline: 28px; font-size: 14px; } }
+details.grp .igual { padding-bottom: 6px; }
+
+/* Rodapé de nota e chamada final */
+.prom { padding-block: clamp(24px, 4vw, 40px); }
+.fim { border-top: 1px dashed var(--divider); text-align: center; }
+.fim h2 { margin-bottom: 20px; }
+.gratis { margin: 12px 0 0; font-size: .875rem; color: var(--text-2); }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.stores.center-stores { justify-content: center; }
+.store { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 14px; border-radius: var(--r-md); background: var(--card); color: var(--text); border: 1px solid var(--text-2); text-decoration: none; }
+.store svg { width: 22px; height: 22px; flex: none; }
+.store .txt { display: flex; flex-direction: column; line-height: 1.1; text-align: left; }
+.store small { font: 600 .68rem/1.2 var(--mono); letter-spacing: .1em; color: var(--text-2); }
+.store strong { font-size: 1rem; font-weight: 650; }
+.store.soon { cursor: default; border-style: dashed; background: transparent; }
+.store.soon small { text-transform: uppercase; }
+a.store { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+a.store small { color: var(--on-primary); }
+
+/* Escolha da direção no mockup */
+body[data-dir="a"] .dir:not(#dir-a), body[data-dir="b"] .dir:not(#dir-b), body[data-dir="c"] .dir:not(#dir-c) { display: none; }
+body[data-dir="todas"] .dir + .dir { border-top: 4px solid var(--primary); margin-top: 24px; }
+
+/* Movimento: só ajuda a entender (o preço troca quando se troca a forma de pagar). Com "reduzir movimento", nada. */
+@keyframes fade-sobe { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ap-thumb { transition: transform 240ms var(--ease-out); }
+  .so { animation: fade-sobe 260ms var(--ease-out) backwards; }
+  .so.carimbo { animation-name: fade-sobe-carimbo; }
+  .barra-a button, .tema-btn, .store { transition: transform 160ms var(--ease-out); }
+  .barra-a button:active, .tema-btn:active, .store:active { transform: scale(.97); }
+}
+@keyframes fade-sobe-carimbo { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="glyph" d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.8.8 3 2.5 3 5.6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></symbol>
+  </defs>
+</svg>
+<div class="barra" id="barra"><div class="wrap barra-in">
+  <p class="barra-t"><strong>Mockup do cartão 779.</strong> Proposta da página de planos, não faz parte do site.</p>
+  <div class="barra-a" role="group" aria-label="Direção">
+    <button type="button" data-d="a">A. Dois recibos</button>
+    <button type="button" data-d="b">B. Uma nota só</button>
+    <button type="button" data-d="c">C. Escolha e linha do tempo</button>
+    <button type="button" data-d="todas">Todas</button>
+  </div>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="Despensa, página inicial"><svg viewBox="212 140 600 740" aria-hidden="true"><use href="#glyph"/></svg> Despensa</a>
+  <div class="top-acoes"><nav class="main" aria-label="Principal"><a class="hide-sm" href="#">Como funciona</a><a class="hide-sm" href="#">Recursos</a><a href="#">Planos</a></nav>
+  <button type="button" class="tema-btn" id="tema" aria-label="Alternar entre tema claro e escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button></div>
+</div></header>
+<main>
+<div class="dir" id="dir-a">
+<section class="head"><div class="wrap center">
+  <span class="eyebrow">Planos</span>
+  <h1>Planos e <em>preços</em></h1>
+  <p class="lead">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
+  <p><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
+  <div class="escolha"><span class="escolha-t">Plano completo, pagando</span><fieldset class="ap" aria-label="Como pagar o plano completo">
+  <input type="radio" name="a-pg" id="a-pg-m" value="mensal"><label for="a-pg-m">Mensal</label>
+  <input type="radio" name="a-pg" id="a-pg-a" value="anual" checked><label for="a-pg-a">Anual</label>
+  <span class="ap-thumb" aria-hidden="true"></span></fieldset></div>
+</div></section>
+<section class="recibos-sec"><div class="wrap"><div class="recibos">
+  <article class="receipt recibo" aria-labelledby="a-g"><div class="rshadow" aria-hidden="true"></div><div class="paper">
+    <div class="hd"><svg class="glyph" viewBox="212 140 600 740" aria-hidden="true"><use href="#glyph"/></svg><div><h3 id="a-g">Grátis</h3><small>Para a casa se apaixonar.</small></div></div>
+    <dl class="itens"><div><dt>Pessoas na casa</dt><dd>até 3</dd></div><div><dt>Listas ativas</dt><dd>até 5</dd></div><div><dt>Convidados por lista</dt><dd>até 5</dd></div><div><dt>Leitura de notas</dt><dd>sem limite</dd></div><div><dt>Histórico de preços</dt><dd>3 meses</dd></div><div><dt>Exportar em CSV</dt><dd>tudo</dd></div></dl>
+    <p class="tot"><span>Total</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 0,00</b></p>
+  </div></article>
+  <article class="receipt recibo" aria-labelledby="a-c"><div class="rshadow" aria-hidden="true"></div><div class="paper">
+    <div class="hd"><svg class="glyph" viewBox="212 140 600 740" aria-hidden="true"><use href="#glyph"/></svg><div><h3 id="a-c">Completo</h3><small>Tudo do plano grátis, e mais.</small></div><p class="carimbo so so-anual">7 dias grátis</p></div>
+    <dl class="itens"><div><dt>Vale para</dt><dd>a casa toda</dd></div><div><dt>Pessoas na casa</dt><dd>até 10</dd></div><div><dt>Listas ativas</dt><dd>ilimitadas</dd></div><div><dt>Convidados por lista</dt><dd>até 50</dd></div><div><dt>Histórico de preços</dt><dd>completo</dd></div><div><dt>Comparar mercados</dt><dd>com gráficos</dd></div><div><dt>Alertas de preço</dt><dd>em breve</dd></div></dl>
+    <p class="sum so so-anual"><span>Cobrado uma vez por ano</span><span>R$ 71,99</span></p>
+    <p class="sum so so-mensal"><span>Cobrado todo mês</span><span>R$ 9,99</span></p>
+    <p class="tot so so-anual"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 6,00</b></p>
+    <p class="tot so so-mensal"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 9,99</b></p>
+    <p class="nota-pe so so-anual">40% a menos que o mensal. Os 7 dias grátis valem só no anual: se você não cancelar no teste, cobra o anual.</p>
+    <p class="nota-pe so so-mensal">Para experimentar, sem compromisso longo. O teste de 7 dias grátis é do plano anual.</p>
+  </div></article>
+</div>
+<ul class="avisos">
+  <li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg><p><strong>7 dias grátis do plano completo.</strong> Depois, o plano anual (R$ 71,99 por ano). Cancele durante o teste e nada é cobrado.</p></li>
+  <li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-users"/></svg><p><strong>Vale para a casa toda.</strong> Se qualquer pessoa da casa assinar, todo mundo usa o plano completo.</p></li>
+  <li><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><p><strong>Renova sozinha</strong> até você cancelar no Google Play, em Assinaturas. Vale o preço que a loja mostra antes de você assinar. Quem cancela fica no plano grátis, sem perder nada.</p></li>
+</ul></div></section>
+<section class="muda"><div class="wrap narrow">
+  <h2>O que muda ao <em>assinar</em></h2>
+  <div class="paper-flat"><div class="paper">
+    <div class="tb" role="table" aria-label="O que muda do plano grátis para o completo">
+    <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+    <div class="tb-r" role="row"><span class="tb-l" role="rowheader">Pessoas na casa</span><span class="tb-g" role="cell" data-l="Grátis">até 3</span><span class="tb-c" role="cell" data-l="Completo">até 10</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Listas ativas por pessoa<small>As da casa que você criou e as só suas; arquivadas não contam.</small></span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">ilimitadas</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Convidados de fora por lista</span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">até 50</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Histórico de preços</span><span class="tb-g" role="cell" data-l="Grátis">últimos 3 meses</span><span class="tb-c" role="cell" data-l="Completo">completo</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Tendência e comparação entre mercados</span><span class="tb-g" role="cell" data-l="Grátis">resumo (melhor preço recente)</span><span class="tb-c" role="cell" data-l="Completo">completa, com gráficos</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Alertas de preço</span><span class="tb-g" role="cell" data-l="Grátis">não</span><span class="tb-c" role="cell" data-l="Completo">em breve</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Cor e fundo da lista</span><span class="tb-g" role="cell" data-l="Grátis">2 cores e 2 fundos</span><span class="tb-c" role="cell" data-l="Completo">todos (6 cores e 8 fundos)</span></div>
+  </div>
+    <h3 class="sub">Igual nos dois planos</h3>
+    <ul class="igual"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Itens por lista</span><b>sem limite</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Leitura de notas fiscais (NFC-e)</span><b>ilimitada</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Compras e gasto do mês</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Preço atual por produto e por mercado</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Exportar suas compras em CSV</span><b>tudo</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Tema claro e escuro, leitor de tela e texto grande</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Anúncios</span><b>nenhum</b></li></ul>
+  </div></div>
+</div></section>
+<section class="prom" aria-labelledby="a-pr"><div class="wrap narrow"><div class="paper-flat foot-nota"><div class="paper">
+    <h2 id="a-pr" class="mono-h">Em qualquer plano</h2>
+    <ul class="prom-l"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Nada é apagado.</strong> Se você passar do limite ou cancelar, tudo continua visível. Só deixa de poder criar mais.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Seus dados são seus.</strong> Exportar tudo em CSV é grátis, em qualquer plano.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Ler nota não tem limite.</strong> É o coração da Despensa, e fica livre no plano grátis.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Sem anúncios.</strong> Em nenhum plano.</p></li></ul>
+    <p class="legal"><a href="#">Ler os termos de uso</a> <span aria-hidden="true">·</span> <a href="#">Política de privacidade</a></p>
+  </div></div></div></section>
+<section class="fim" aria-labelledby="a-fim"><div class="wrap"><h2 id="a-fim">Comece <em>de&nbsp;graça.</em></h2><div class="stores center-stores">
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.brunogueira.despensa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span class="txt"><small>Disponível no</small><strong>Google Play</strong></span></a>
+  <span class="store soon" role="img" aria-label="App Store: em breve"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="txt"><small>Em breve</small><strong>App Store</strong></span></span>
+</div><p class="gratis">Na Google Play. No iPhone, em breve.</p></div></section>
+</div>
+<div class="dir" id="dir-b">
+<section class="head head-b"><div class="wrap center">
+  <span class="eyebrow">Planos</span>
+  <h1>Planos e <em>preços</em></h1>
+  <p class="lead">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
+  <p><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
+</div></section>
+<section class="nota-sec"><div class="wrap narrow"><article class="receipt nota-unica" aria-labelledby="b-t"><div class="rshadow" aria-hidden="true"></div><div class="paper">
+  <div class="hd"><svg class="glyph" viewBox="212 140 600 740" aria-hidden="true"><use href="#glyph"/></svg><div><h3 id="b-t">Grátis ou completo</h3><small>O que muda ao assinar</small></div><p class="carimbo">7 dias grátis</p></div>
+  <div class="tb" role="table" aria-label="O que muda do plano grátis para o completo">
+    <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+    <div class="tb-r" role="row"><span class="tb-l" role="rowheader">Pessoas na casa</span><span class="tb-g" role="cell" data-l="Grátis">até 3</span><span class="tb-c" role="cell" data-l="Completo">até 10</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Listas ativas por pessoa<small>As da casa que você criou e as só suas; arquivadas não contam.</small></span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">ilimitadas</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Convidados de fora por lista</span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">até 50</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Histórico de preços</span><span class="tb-g" role="cell" data-l="Grátis">últimos 3 meses</span><span class="tb-c" role="cell" data-l="Completo">completo</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Tendência e comparação entre mercados</span><span class="tb-g" role="cell" data-l="Grátis">resumo (melhor preço recente)</span><span class="tb-c" role="cell" data-l="Completo">completa, com gráficos</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Alertas de preço</span><span class="tb-g" role="cell" data-l="Grátis">não</span><span class="tb-c" role="cell" data-l="Completo">em breve</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Cor e fundo da lista</span><span class="tb-g" role="cell" data-l="Grátis">2 cores e 2 fundos</span><span class="tb-c" role="cell" data-l="Completo">todos (6 cores e 8 fundos)</span></div>
+  </div>
+  <h4 class="sub">Igual nos dois planos</h4>
+  <ul class="igual"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Itens por lista</span><b>sem limite</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Leitura de notas fiscais (NFC-e)</span><b>ilimitada</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Compras e gasto do mês</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Preço atual por produto e por mercado</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Exportar suas compras em CSV</span><b>tudo</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Tema claro e escuro, leitor de tela e texto grande</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Anúncios</span><b>nenhum</b></li></ul>
+  <div class="totais">
+    <p class="tot"><span>Grátis</span><b class="pr">R$ 0,00</b></p>
+    <p class="tot"><span>Completo, mensal</span><b class="pr">R$ 9,99<small> por mês</small></b></p>
+    <p class="tot"><span>Completo, anual</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 71,99<small> por ano</small></b></p>
+    <p class="nota-pe">Anual: cerca de R$ 6,00 por mês, 40% a menos que o mensal. Os 7 dias grátis valem só no anual: sem cancelar no teste, cobra o anual.</p>
+    <p class="nota-pe">Uma assinatura vale para a casa toda: se qualquer pessoa assinar, todo mundo usa o plano completo. Renova sozinha até você cancelar no Google Play, em Assinaturas. Vale o preço que a loja mostra antes de você assinar. Quem cancela fica no plano grátis, sem perder nada.</p>
+  </div>
+  <h4 class="sub">Em qualquer plano</h4>
+  <ul class="prom-l"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Nada é apagado.</strong> Se você passar do limite ou cancelar, tudo continua visível. Só deixa de poder criar mais.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Seus dados são seus.</strong> Exportar tudo em CSV é grátis, em qualquer plano.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Ler nota não tem limite.</strong> É o coração da Despensa, e fica livre no plano grátis.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Sem anúncios.</strong> Em nenhum plano.</p></li></ul>
+  <p class="legal"><a href="#">Ler os termos de uso</a> <span aria-hidden="true">·</span> <a href="#">Política de privacidade</a></p>
+</div></article></div></section>
+<section class="fim" aria-labelledby="b-fim"><div class="wrap"><h2 id="b-fim">Comece <em>de&nbsp;graça.</em></h2><div class="stores center-stores">
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.brunogueira.despensa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span class="txt"><small>Disponível no</small><strong>Google Play</strong></span></a>
+  <span class="store soon" role="img" aria-label="App Store: em breve"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="txt"><small>Em breve</small><strong>App Store</strong></span></span>
+</div><p class="gratis">Na Google Play. No iPhone, em breve.</p></div></section>
+</div>
+<div class="dir" id="dir-c">
+<section class="head head-c"><div class="wrap c-grid">
+  <div class="c-txt">
+    <span class="eyebrow">Planos</span>
+    <h1>Planos e <em>preços</em></h1>
+    <p class="lead">Comece de graça, com a casa toda na mesma lista. O plano completo é para quem quer o histórico de preços inteiro e mais espaço.</p>
+    <p><span class="pill">Na Google Play. No iPhone, em breve.</span></p>
+    <div class="escolha esq"><span class="escolha-t">Plano completo, pagando</span><fieldset class="ap" aria-label="Como pagar o plano completo">
+  <input type="radio" name="c-pg" id="c-pg-m" value="mensal"><label for="c-pg-m">Mensal</label>
+  <input type="radio" name="c-pg" id="c-pg-a" value="anual" checked><label for="c-pg-a">Anual</label>
+  <span class="ap-thumb" aria-hidden="true"></span></fieldset></div>
+  </div>
+  <article class="receipt recibo c-recibo" aria-labelledby="c-c"><div class="rshadow" aria-hidden="true"></div><div class="paper">
+    <div class="hd"><svg class="glyph" viewBox="212 140 600 740" aria-hidden="true"><use href="#glyph"/></svg><div><h3 id="c-c">Plano completo</h3><small>Vale para a casa toda: se qualquer pessoa assinar, todo mundo usa.</small></div><p class="carimbo so so-anual">7 dias grátis</p></div>
+    <p class="tot so so-anual"><span>Anual</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 71,99<small> por ano</small></b></p>
+    <p class="tot so so-mensal"><span>Mensal</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 9,99<small> por mês</small></b></p>
+    <p class="nota-pe so so-anual">Cerca de R$ 6,00 por mês. 40% de desconto sobre o mensal.</p>
+    <p class="nota-pe so so-mensal">Para experimentar, sem compromisso longo.</p>
+    <h4 class="sub">Como começa</h4>
+    <ol class="linha so so-anual">
+      <li><b class="dia">Hoje</b><p>Começam os 7 dias grátis do plano completo.</p></li>
+      <li><b class="dia">Até o fim do teste</b><p>Cancele quando quiser e nada é cobrado.</p></li>
+      <li><b class="dia">Depois dos 7 dias</b><p>Cobra o plano anual, R$ 71,99 por ano. Renova sozinho até você cancelar no Google Play, em Assinaturas.</p></li>
+    </ol>
+    <ol class="linha so so-mensal">
+      <li><b class="dia">Ao assinar</b><p>Cobra R$ 9,99 e o plano completo vale na hora. O teste de 7 dias grátis é do plano anual.</p></li>
+      <li><b class="dia">Todo mês</b><p>Renova sozinha até você cancelar no Google Play, em Assinaturas.</p></li>
+      <li><b class="dia">Ao cancelar</b><p>Você volta ao plano grátis, sem perder nada.</p></li>
+    </ol>
+    <p class="nota-pe">Vale o preço que a loja mostra antes de você assinar. Quem cancela fica no plano grátis, sem perder nada.</p>
+  </div></article>
+</div></section>
+<section class="muda"><div class="wrap narrow">
+  <h2>O que muda ao <em>assinar</em></h2>
+  <div class="grupos">
+    <details class="grp" open><summary><span>Casa e convites</span></summary>
+      <div class="tb" role="table" aria-label="Casa e convites">
+        <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+        <div class="tb-r" role="row"><span class="tb-l" role="rowheader">Pessoas na casa</span><span class="tb-g" role="cell" data-l="Grátis">até 3</span><span class="tb-c" role="cell" data-l="Completo">até 10</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Listas ativas por pessoa<small>As da casa que você criou e as só suas; arquivadas não contam.</small></span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">ilimitadas</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Convidados de fora por lista</span><span class="tb-g" role="cell" data-l="Grátis">até 5</span><span class="tb-c" role="cell" data-l="Completo">até 50</span></div>
+      </div></details><details class="grp" open><summary><span>Preços</span></summary>
+      <div class="tb" role="table" aria-label="Preços">
+        <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+        <div class="tb-r" role="row"><span class="tb-l" role="rowheader">Histórico de preços</span><span class="tb-g" role="cell" data-l="Grátis">últimos 3 meses</span><span class="tb-c" role="cell" data-l="Completo">completo</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Tendência e comparação entre mercados</span><span class="tb-g" role="cell" data-l="Grátis">resumo (melhor preço recente)</span><span class="tb-c" role="cell" data-l="Completo">completa, com gráficos</span></div><div class="tb-r" role="row"><span class="tb-l" role="rowheader">Alertas de preço</span><span class="tb-g" role="cell" data-l="Grátis">não</span><span class="tb-c" role="cell" data-l="Completo">em breve</span></div>
+      </div></details><details class="grp" open><summary><span>Aparência</span></summary>
+      <div class="tb" role="table" aria-label="Aparência">
+        <div class="tb-h" role="row"><span role="columnheader">Recurso</span><span role="columnheader">Grátis</span><span role="columnheader" class="c">Completo</span></div>
+        <div class="tb-r" role="row"><span class="tb-l" role="rowheader">Cor e fundo da lista</span><span class="tb-g" role="cell" data-l="Grátis">2 cores e 2 fundos</span><span class="tb-c" role="cell" data-l="Completo">todos (6 cores e 8 fundos)</span></div>
+      </div></details>
+    <details class="grp" open><summary><span>Igual nos dois planos</span></summary>
+      <ul class="igual"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Itens por lista</span><b>sem limite</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Leitura de notas fiscais (NFC-e)</span><b>ilimitada</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Compras e gasto do mês</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Preço atual por produto e por mercado</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Exportar suas compras em CSV</span><b>tudo</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Tema claro e escuro, leitor de tela e texto grande</span><b>sim</b></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Anúncios</span><b>nenhum</b></li></ul></details>
+  </div>
+</div></section>
+<section class="prom" aria-labelledby="c-pr"><div class="wrap narrow"><div class="paper-flat foot-nota"><div class="paper">
+    <h2 id="c-pr" class="mono-h">Em qualquer plano</h2>
+    <ul class="prom-l"><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Nada é apagado.</strong> Se você passar do limite ou cancelar, tudo continua visível. Só deixa de poder criar mais.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Seus dados são seus.</strong> Exportar tudo em CSV é grátis, em qualquer plano.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Ler nota não tem limite.</strong> É o coração da Despensa, e fica livre no plano grátis.</p></li><li><svg class="ic ck" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><p><strong>Sem anúncios.</strong> Em nenhum plano.</p></li></ul>
+    <p class="legal"><a href="#">Ler os termos de uso</a> <span aria-hidden="true">·</span> <a href="#">Política de privacidade</a></p>
+  </div></div></div></section>
+<section class="fim" aria-labelledby="c-fim"><div class="wrap"><h2 id="c-fim">Comece <em>de&nbsp;graça.</em></h2><div class="stores center-stores">
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.brunogueira.despensa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span class="txt"><small>Disponível no</small><strong>Google Play</strong></span></a>
+  <span class="store soon" role="img" aria-label="App Store: em breve"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="txt"><small>Em breve</small><strong>App Store</strong></span></span>
+</div><p class="gratis">Na Google Play. No iPhone, em breve.</p></div></section>
+</div>
+</main>
+<footer class="site"><div class="wrap"><p class="muted small" style="margin:0">© 2026 Despensa. Feito em São Paulo.</p></div></footer>
+<script>
+(function () {
+  var d = document.documentElement, q = new URLSearchParams(location.search);
+  var t = q.get('tema'); if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+  if (q.get('barra') === '0') document.getElementById('barra').hidden = true;
+  var bs = document.querySelectorAll('.barra-a button');
+  function dir(x) { document.body.setAttribute('data-dir', x); bs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.d === x)); }); }
+  bs.forEach(function (b) { b.addEventListener('click', function () { dir(b.dataset.d); }); });
+  dir(/^(a|b|c|todas)$/.test(q.get('direcao') || '') ? q.get('direcao') : 'a');
+  document.getElementById('tema').addEventListener('click', function () {
+    var dark = d.getAttribute('data-theme') ? d.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    d.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
