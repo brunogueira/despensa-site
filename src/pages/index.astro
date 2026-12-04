@@ -69,9 +69,10 @@ const passos = [
 // Palavra curta (artigo, preposição, "e", "é", "ou", "se") fica grudada na seguinte: nenhuma linha dos textos termina com ela sozinha.
 // Nome de estado composto também não se parte ("do Rio / de Janeiro").
 const cola = (t: string) => t.replace(/Rio de Janeiro|Rio Grande do Sul|São Paulo|Distrito Federal/g, (m) => m.replace(/ /g, '\u00a0')).replace(/(?<=^|\s)([aeoéà]|ou|as|os|ao|da|de|do|em|na|no|se|um|das|dos|nas|nos|nem|com|sem|por)\s/gi, '$1\u00a0').replace('QR Code', 'QR\u00a0Code').replace(/R\$ /g, 'R$\u00a0');
+// Android primeiro e marcado: é o app que está na loja. O iPhone fica como a outra opção.
 const aparelhos = [
-  { id: 'ios', nome: 'iPhone' },
   { id: 'android', nome: 'Android' },
+  { id: 'ios', nome: 'iPhone' },
 ] as const;
 // Privacidade: a promessa do CPF é o título (e a demonstração da tarja); as outras ficam em texto, cada uma com um ícone de traço.
 const promessas = [
@@ -149,7 +150,7 @@ const ld = {
           {/* A nota vem antes no HTML (o leitor de tela lê a nota e depois a lista); o z-index a mantém por cima do celular. */}
           <div class="px px-nota" data-depth="14"><Nota /></div>
           <div class="px px-tel" data-depth="6">
-            <Phone nome="lista" alt={passos[0].ios} sizes="(min-width: 561px) 272px, 180px" eager />
+            <Phone platform="android" nome="lista" alt={passos[0].android} sizes="(min-width: 561px) 272px, 180px" eager />
           </div>
         </div>
       </div>
@@ -234,11 +235,9 @@ const ld = {
       (function () {
         var sec = document.currentScript.parentNode, palco = sec.querySelector('.palco');
         var ol = sec.querySelector('.steps'), lis = [].slice.call(ol.children);
-        // Aparelho: a escolha vale só nesta sessão (sessionStorage). Sem escolha, quem visita de um Android começa no Android;
-        // sem JS (ou se o armazenamento falhar) fica no iPhone.
+        // Aparelho: a escolha vale só nesta sessão (sessionStorage). Sem escolha (ou sem JS), começa no Android, o app que está na loja.
         var ap = null;
         try { ap = sessionStorage.getItem('aparelho'); } catch (e) {}
-        if (!ap && /Android/i.test(navigator.userAgent)) ap = 'android';
         var r0 = ap && document.getElementById('ap-' + ap);
         if (r0) r0.checked = true;
         sec.querySelectorAll('input[name="aparelho"]').forEach(function (r) {
