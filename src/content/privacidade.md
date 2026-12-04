@@ -61,7 +61,7 @@ com uma conta (ver 2.2):
 Só membros da casa leem e alteram os dados dela, e convidados de uma lista só acessam aquela
 lista (ver 2.2.1). Isso é garantido por regras no banco de dados.
 
-#### 2.2.1 Convite para uma lista (pessoas de fora da casa)
+### 2.2.1 Convite para uma lista (pessoas de fora da casa)
 
 Você pode convidar uma pessoa para **uma lista só**, mesmo que ela não seja da sua casa. Só vale
 para listas pessoais (visibilidade "só eu"). Como funciona:
@@ -115,7 +115,10 @@ localização. Dessa tentativa não sai nada da nota (chave, itens, valores, mer
 Não registramos: identificador de pessoa, aparelho, conta ou casa; conteúdo de notas (itens,
 valores, chave de acesso); nomes de produtos, listas ou mercados; CPF; hora exata; localização.
 O app envia apenas contagens somadas por dia, ação (ou estado e resultado, no caso das notas) e versão. No servidor, não há nada que ligue
-uma contagem a uma pessoa. Detalhes técnicos: `docs/privacidade-contadores.md`.
+uma contagem a uma pessoa. Para impedir envios falsos em massa, o envio passa por uma função do nosso servidor que
+limita quantas vezes cada endereço de internet (IP) pode enviar por hora. **O endereço IP não é guardado**: a
+função usa só um código calculado a partir dele (um hash, com uma chave secreta que muda a cada dia), que é
+apagado poucas horas depois e não fica junto das contagens. Detalhes técnicos: `docs/privacidade-contadores.md`.
 
 ### 2.3.1 Assinatura do plano completo
 
@@ -273,6 +276,7 @@ permite no art. 33.
 | Foto da nota | Só pelo instante da leitura: apagada logo depois no aparelho. Não guardamos nem enviamos |
 | Dados técnicos do ML Kit (Android) | Ficam com o Google, conforme a política dele; não controlamos o prazo. Não ficam conosco |
 | Contadores anônimos | Sem prazo definido, pois não identificam ninguém |
+| Código (hash) do IP usado só para limitar envios dos contadores | Apagado poucas horas depois (até cerca de 4 horas). O IP em si não é guardado |
 
 ## 8. Seus direitos
 
