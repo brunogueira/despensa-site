@@ -34,8 +34,8 @@ const planos = [
     total: { rotulo: 'Total', valor: 'R$ 0,00' },
   },
   {
-    id: 'plano-completo', nome: 'Completo', sub: 'Tudo do plano grátis, e mais.', carimbo: 'Em breve',
-    itens: [['Pessoas na casa', 'até 10'], ['Listas ativas', 'ilimitadas'], ['Convidados por lista', 'até 50'], ['Histórico de preços', 'completo'], ['Comparar mercados', 'com gráficos'], ['Alertas de preço', 'em breve']],
+    id: 'plano-completo', nome: 'Completo', sub: 'Tudo do plano grátis, e mais.', carimbo: '7 dias grátis',
+    itens: [['Vale para', 'a casa toda'], ['Pessoas na casa', 'até 10'], ['Listas ativas', 'ilimitadas'], ['Convidados por lista', 'até 50'], ['Histórico de preços', 'completo'], ['Comparar mercados', 'com gráficos'], ['Alertas de preço', 'em breve']],
     linha: ['No plano anual', 'R$ 71,99 por ano'],
     total: { rotulo: 'A partir de', valor: 'R$ 6,00', por: 'por mês' },
   },
@@ -73,7 +73,7 @@ const passos = [
 ];
 // Palavra curta (artigo, preposição, "e", "é", "ou", "se") fica grudada na seguinte: nenhuma linha dos textos termina com ela sozinha.
 // Nome de estado composto também não se parte ("do Rio / de Janeiro").
-const cola = (t: string) => t.replace(/Rio de Janeiro|Rio Grande do Sul|São Paulo|Distrito Federal/g, (m) => m.replace(/ /g, '\u00a0')).replace(/(?<=^|\s)([aeoéà]|ou|as|os|ao|da|de|do|em|na|no|se|um|das|dos|nas|nos|nem|com|sem|por)\s/gi, '$1\u00a0').replace('QR Code', 'QR\u00a0Code');
+const cola = (t: string) => t.replace(/Rio de Janeiro|Rio Grande do Sul|São Paulo|Distrito Federal/g, (m) => m.replace(/ /g, '\u00a0')).replace(/(?<=^|\s)([aeoéà]|ou|as|os|ao|da|de|do|em|na|no|se|um|das|dos|nas|nos|nem|com|sem|por)\s/gi, '$1\u00a0').replace('QR Code', 'QR\u00a0Code').replace(/R\$ /g, 'R$\u00a0');
 const aparelhos = [
   { id: 'ios', nome: 'iPhone' },
   { id: 'android', nome: 'Android' },
@@ -85,12 +85,14 @@ const promessas = [
   { t: 'Funciona sem internet.', d: 'Seus dados ficam primeiro no seu aparelho.', ic: 'M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M4 4l16 16' },
   { t: 'Apague tudo quando quiser.', d: 'Conta e dados, de uma vez.', ic: 'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3' },
 ];
-const perguntas = [
-  ['Quais notas o app lê?', 'A NFC-e, a nota do mercado com QR Code. A leitura já foi conferida com notas do Paraná, de Pernambuco, do Rio de Janeiro, do Rio Grande do Sul e de São Paulo. Nos outros estados, o app tenta ler a nota e, se não conseguir, pede uma foto dela. No Distrito Federal, a leitura é sempre por foto.'],
-  ['Preciso de conta?', 'Para sincronizar com a casa e convidar pessoas, sim: entre com a sua conta.'],
-  ['Custa algo?', null],
-  ['Quem vê minha lista?', 'Só quem mora na sua casa e quem você convidar, e convidados veem só a lista escolhida.'],
-  ['O CPF da nota fica guardado?', 'Nunca. Ele é descartado na leitura.'],
+// Perguntas: a resposta em texto (vai também para os dados estruturados) e, se houver, um link no fim ("Veja ...").
+const perguntas: { q: string; a: string; link?: { antes: string; texto: string; href: string } }[] = [
+  { q: 'Quais notas o app lê?', a: 'A NFC-e, a nota do mercado com QR Code. A leitura já foi conferida com notas do Paraná, de Pernambuco, do Rio de Janeiro, do Rio Grande do Sul e de São Paulo. Nos outros estados, o app tenta ler a nota e, se não conseguir, pede uma foto dela. No Distrito Federal, o Android lê a nota pela consulta da Fazenda, depois de uma verificação de segurança; no iPhone, a leitura é por foto.' },
+  { q: 'Tem para iPhone?', a: 'Ainda não. Hoje a Despensa está na Google Play, para Android. A versão para iPhone ainda não tem data na App Store.' },
+  { q: 'Preciso de conta?', a: 'Não para começar: a lista, a leitura da nota e os preços funcionam sem conta, no seu celular. Para dividir a lista com a casa e convidar pessoas, entre com a sua conta Google.' },
+  { q: 'Custa algo?', a: 'Para a casa, não: lista, convites e leitura de notas sem limite são grátis, sem anúncios. O plano completo é opcional: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis no anual. Se uma pessoa da casa assina, a casa toda usa.', link: { antes: 'Veja', texto: 'planos e preços', href: '/planos/' } },
+  { q: 'Quem vê minha lista?', a: 'Só quem mora na sua casa e quem você convidar, e convidados veem só a lista escolhida.' },
+  { q: 'O CPF da nota fica guardado?', a: 'Nunca. Ele é descartado na leitura.' },
 ];
 ---
 <Base
@@ -115,9 +117,9 @@ const perguntas = [
         <p class="uf fade f3">
           <span aria-hidden="true">
             <span class="uf-k">Leitura conferida: <span class="uf-l"><i>PR</i><i>PE</i><i>RJ</i><i>RS</i><i>SP</i></span></span>
-            <span class="uf-n">{cola('Nos outros estados, o app tenta ler e, se não der, pede a foto da nota. No DF, é por foto.')}</span>
+            <span class="uf-n">{cola('Nos outros estados, o app tenta ler e, se não der, pede a foto da nota. No DF, o app lê no Android e pede a foto no iPhone.')}</span>
           </span>
-          <span class="sr">Leitura de notas conferida no Paraná, em Pernambuco, no Rio de Janeiro, no Rio Grande do Sul e em São Paulo. Nos outros estados, o app tenta ler a nota e, se não conseguir, pede uma foto dela. No Distrito Federal, a leitura é por foto.</span>
+          <span class="sr">Leitura de notas conferida no Paraná, em Pernambuco, no Rio de Janeiro, no Rio Grande do Sul e em São Paulo. Nos outros estados, o app tenta ler a nota e, se não conseguir, pede uma foto dela. No Distrito Federal, o app lê a nota no Android e pede uma foto dela no iPhone.</span>
         </p>
       </div>
       <div class="stage-box">
@@ -366,10 +368,10 @@ const perguntas = [
     <div class="wrap faq-wrap">
       <span class="eyebrow">Perguntas</span>
       <h2>Perguntas rápidas</h2>
-      {perguntas.map(([q, a]) => (
+      {perguntas.map((p) => (
         <details class="q" name="faq">
-          <summary>{q}</summary>
-          {a ? <p>{cola(a)}</p> : <p>Você começa de graça. Haverá um plano completo opcional. Veja os valores em <a href="/planos">planos e preços</a>.</p>}
+          <summary>{p.q}</summary>
+          <p>{cola(p.a)}{p.link && <Fragment> {p.link.antes} <a href={p.link.href}>{p.link.texto}</a>.</Fragment>}</p>
         </details>
       ))}
     </div>
