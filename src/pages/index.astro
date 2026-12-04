@@ -107,7 +107,10 @@ const perguntas = [
           <span class="ln l2 rest"><span><b>Escaneie a nota</b>, a Despensa guarda os preços.</span></span>
         </h1>
         <p class="lead fade f1">Lista de compras da casa que lê a nota fiscal.</p>
-        <div class="fade f2"><StoreButtons /></div>
+        <div class="fade f2">
+          <StoreButtons onde="hero" />
+          <p class="gratis">Grátis e sem anúncios.</p>
+        </div>
         {/* Estados: a versão à vista é curta (siglas); o leitor de tela ouve a frase completa. */}
         <p class="uf fade f3">
           <span aria-hidden="true">
@@ -378,7 +381,7 @@ const perguntas = [
   <section class="fim" aria-labelledby="fim-h">
     <div class="wrap fim-grid">
       <h2 id="fim-h">Leve a Despensa para&nbsp;o <em>mercado.</em></h2>
-      <StoreButtons />
+      <StoreButtons onde="fim" />
     </div>
   </section>
 </Base>

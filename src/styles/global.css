@@ -187,8 +187,8 @@ nav.main a:hover { background: var(--surface); }
 .btn:hover { background: var(--primary-strong); }
 /* Retorno de toque (M11): só com movimento liberado. */
 @media (prefers-reduced-motion: no-preference) {
-  .btn { transition: transform 160ms var(--ease-out); }
-  .btn:active { transform: scale(.97); }
+  .btn, a.store { transition: transform 160ms var(--ease-out); }
+  .btn:active, a.store:active { transform: scale(.97); }
 }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; max-width: 100%; }
 .stores.center-stores { justify-content: center; }
@@ -199,7 +199,10 @@ nav.main a:hover { background: var(--surface); }
 .store strong { font-size: 1rem; font-weight: 650; }
 .store.soon { cursor: default; border-style: dashed; }
 .store.soon small { letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
-a.store:hover { background: var(--surface); }
+/* Loja com link: o botão cheio, na cor da marca. A que ainda não tem link fica tracejada (.soon). */
+a.store { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+a.store small { color: var(--on-primary); }
+a.store:hover { background: var(--primary-strong); border-color: var(--primary-strong); }
 
 /* Cartão base (só em /planos). Não é clicável: não se mexe no hover. */
 .card { background: var(--card); border: 1px solid var(--divider); border-radius: var(--r-lg); padding: 20px; box-shadow: var(--shadow-1); }
@@ -235,7 +238,9 @@ a.store:hover { background: var(--surface); }
 .hero .rest { margin-top: calc(clamp(16px, 2.4vw, 28px) - .1em); font-size: clamp(1.4rem, 1rem + 1.5vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 19ch; color: var(--text-2); }
 .hero .rest b { font-weight: 500; color: var(--text); }
 .hero .lead { margin: 22px 0 28px; font-size: 1.125rem; max-width: 34ch; }
-.hero .store { min-height: 52px; padding: 6px 18px 6px 14px; background: transparent; }
+.hero .store { min-height: 52px; padding: 6px 18px 6px 14px; }
+.hero .store.soon { background: transparent; }
+.hero .gratis { margin: 12px 0 0; font-size: .875rem; color: var(--text-2); }
 .hero .store small { font: 600 .68rem/1.2 var(--mono); letter-spacing: .1em; }
 /* Estados: a linha em mono com os conferidos e, embaixo, o que acontece nos outros, em texto corrido (lê melhor que maiúsculas). */
 .hero .uf { margin: 18px 0 0; color: var(--text-2); max-width: 46ch; }
@@ -636,7 +641,8 @@ details.q p { padding: 0 20px; margin: 0 0 16px; color: var(--text-2); }
 .fim { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 112px); }
 .fim-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: clamp(44px, 6vw, 72px); border-top: 2px dashed color-mix(in srgb, var(--text-2) 45%, transparent); }
 .fim h2 { margin: 0; max-width: 16ch; font-size: clamp(2rem, 1rem + 5vw, 4.75rem); }
-.fim .store { min-height: 52px; padding: 6px 18px 6px 14px; background: transparent; }
+.fim .store { min-height: 52px; padding: 6px 18px 6px 14px; }
+.fim .store.soon { background: transparent; }
 .fim .store small { font: 600 .68rem/1.2 var(--mono); letter-spacing: .1em; }
 @media (min-width: 960px) { .fim-grid { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 48px; } .fim .stores { padding-bottom: 10px; } }
 
