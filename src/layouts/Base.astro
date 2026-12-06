@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
 import Glyph from '../components/Glyph.astro';
+// enxuto: sem cabeçalho e rodapé do site (a página de links da bio do Instagram, /ig/).
 // italico: a página usa o itálico da Fraunces logo no começo (a palavra-chave do h1) e vale baixá-lo junto com o normal.
-interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonLd?: object; italico?: boolean }
-const { title, description, path = '/', noindex = false, jsonLd, italico = false } = Astro.props;
+interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonLd?: object; italico?: boolean; enxuto?: boolean }
+const { title, description, path = '/', noindex = false, jsonLd, italico = false, enxuto = false } = Astro.props;
 const site = 'https://despensa.online';
 const url = new URL(path, site).href;
 const og = `${site}/og.png`;
@@ -56,6 +57,7 @@ const email = 'despensa.lista@gmail.com';
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    {!enxuto && (
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/" aria-label="Despensa, página inicial"><Glyph /> Despensa</a>
@@ -109,7 +111,9 @@ const email = 'despensa.lista@gmail.com';
         </div>
       </div>
     </header>
+    )}
     <main id="conteudo"><slot /></main>
+    {!enxuto && (
     <footer class="site">
       <div class="wrap foot">
         <div>
@@ -137,6 +141,7 @@ const email = 'despensa.lista@gmail.com';
         </nav>
       </div>
     </footer>
+    )}
     <script is:inline>
       // "Dispara quando aparece", o único da página: o movimento de [data-aparece] fica pausado no CSS (.js ...:not(.ver)) até o
       // alvo aparecer, e aí ganha .ver uma vez. data-aparece: fração do alvo à vista (0 a 1); data-alvo: seletor de um filho a observar
