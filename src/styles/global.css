@@ -636,6 +636,9 @@ footer.site li a:hover { text-decoration: underline; }
 .prose blockquote { margin: 1.2em 0; padding: 4px 18px; border-left: 4px solid var(--primary); background: var(--surface); border-radius: 0 12px 12px 0; }
 .prose code { background: var(--surface); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
 .prose a, .prose { overflow-wrap: anywhere; }
+/* Tabelas (brunogueira/despensa#722): o anywhere acima partia palavras no meio a 320 px ("compartilha|da"). Nas células, quebra só
+   entre palavras, com hifenização do pt-BR para as longas; se ainda não couber, rola só a tabela (display: block; overflow-x: auto). */
+.prose th, .prose td { overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; }
 
 /* /planos (brunogueira/despensa#779; docs/planos/proposta.md, direção A com a linha do tempo da C): cabeça curta com o alternador
    mensal/anual, os dois recibos da home (Recibo.astro), "Como começa", o que muda numa nota, as promessas no pé de outra nota e a
