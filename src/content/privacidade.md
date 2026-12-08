@@ -180,9 +180,10 @@ a chave de acesso da nota. O app só abre o site oficial da Fazenda daquele esta
 estados, o portal da Sefaz Virtual do Rio Grande do Sul, que atende a Fazenda deles); se o
 endereço do QR for outro, o app não abre nada e sugere registrar a compra por foto. No Distrito
 Federal e em Minas Gerais, a Fazenda protege a consulta com uma verificação de segurança (no DF, da
-Cloudflare; em Minas, o reCAPTCHA, do Google). No Android, no Distrito Federal, o app mostra a página da
-consulta, a verificação passa no seu aparelho, você toca em "Continuar" e o app lê a nota; se não der, sugere
-registrar por foto. Em Minas Gerais, no Android, o app sugere registrar por foto. No iPhone, nos dois estados,
+Cloudflare; em Minas, o reCAPTCHA, do Google). No Android, nos dois estados, o app mostra a página da
+consulta, você conclui a verificação no seu aparelho (no DF ela costuma passar sozinha; em Minas, você
+resolve o reCAPTCHA), toca em "Continuar" (no DF) ou em "Visualizar" (em Minas) e o app lê a nota na página,
+do mesmo jeito que lê a dos outros estados; se não der, sugere registrar por foto. No iPhone, nos dois estados,
 o app abre a consulta na tela do Safari dentro do app, você conclui a verificação de segurança, abre a nota
 (toca em "Continuar" no DF ou em "Visualizar" em Minas) e depois toca em Compartilhar e em Despensa (a extensão
 de compartilhar do app); registrar por foto continua disponível. A extensão entrega ao app apenas os itens
