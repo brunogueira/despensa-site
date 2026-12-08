@@ -26,7 +26,23 @@ const c = await conjunto(claro);
 const e = escuro ? await conjunto(escuro) : undefined;
 const height = platform === 'android' ? 1200 : 1304;
 ---
-{/* Duas <img> em vez de <picture>: o <source media> segue só o aparelho e não obedece ao botão de tema.
-     O CSS mostra a do tema efetivo; a outra fica com display: none (fora da leitura e, se lazy, nem baixa). */}
-<img class:list={['tela-clara', e && 'tem-escura']} src={c.src} srcset={c.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
-{e && <img class="tela-escura" src={e.src} srcset={e.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />}
+{/* Com versão escura: um <picture>, e o navegador baixa só a fonte escolhida (brunogueira/despensa#695 e #725). Antes eram duas <img>
+     com a do outro tema em display: none e lazy, mas o Chromium ainda baixava a escondida quando ela estava na margem do lazy (o topo
+     e o "Como funciona" usam os mesmos arquivos). O <source> segue o aparelho; com tema escolhido no botão (data-theme, posto no <head>),
+     o script logo depois do <picture> troca o media, e o botão (Base.astro) troca de novo a cada clique. Sem JS, segue o aparelho.
+     O script fica fora do <picture> de propósito: dentro dele, o pré-carregador do Chromium baixava a <img> clara mesmo no escuro.
+     Quem escolheu no botão um tema diferente do aparelho baixa a tela do topo duas vezes (a do aparelho sai antes do script). */}
+{e ? (
+  <picture class="tela-tema">
+    <source media="(prefers-color-scheme: dark)" srcset={e.srcset} sizes={sizes} width="600" height={height} />
+    <img src={c.src} srcset={c.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  </picture>
+  <script is:inline>
+    (function (s) {
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t) s.previousElementSibling.querySelector('source').media = t === 'dark' ? 'all' : 'not all';
+    })(document.currentScript);
+  </script>
+) : (
+  <img src={c.src} srcset={c.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+)}

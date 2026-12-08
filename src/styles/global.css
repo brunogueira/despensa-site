@@ -207,14 +207,8 @@ a.store:hover { background: var(--primary-strong); border-color: var(--primary-s
 /* Moldura do celular */
 .phone { --w: 260px; position: relative; width: var(--w); padding: 9px; background: var(--frame); border-radius: 46px; box-shadow: var(--shadow-phone), inset 0 0 0 1px var(--frame-edge); }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 37px; background: var(--surface); }
-/* Prints claro e escuro: só a versão do tema efetivo aparece (a outra fica fora da tela e da leitura). */
-.phone img.tela-escura { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .phone img.tela-clara.tem-escura { display: none; }
-  :root:not([data-theme="light"]) .phone img.tela-escura { display: block; }
-}
-:root[data-theme="dark"] .phone img.tela-clara.tem-escura { display: none; }
-:root[data-theme="dark"] .phone img.tela-escura { display: block; }
+/* Prints claro e escuro: um <picture> (Tela.astro) que não ocupa caixa; a <img> de dentro fica como filha direta da moldura. */
+picture.tela-tema { display: contents; }
 /* Variante Android: cantos mais retos, borda fina e furo da câmera (desenho genérico, sem marca) */
 .phone--android { position: relative; padding: 7px; border-radius: 32px; }
 .phone--android img { aspect-ratio: 600 / 1200; border-radius: 26px; }
@@ -636,6 +630,9 @@ footer.site li a:hover { text-decoration: underline; }
 .prose blockquote { margin: 1.2em 0; padding: 4px 18px; border-left: 4px solid var(--primary); background: var(--surface); border-radius: 0 12px 12px 0; }
 .prose code { background: var(--surface); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
 .prose a, .prose { overflow-wrap: anywhere; }
+/* Tabelas (brunogueira/despensa#722): o anywhere acima partia palavras no meio a 320 px ("compartilha|da"). Nas células, quebra só
+   entre palavras, com hifenização do pt-BR para as longas; se ainda não couber, rola só a tabela (display: block; overflow-x: auto). */
+.prose th, .prose td { overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; }
 
 /* /planos (brunogueira/despensa#779; docs/planos/proposta.md, direção A com a linha do tempo da C): cabeça curta com o alternador
    mensal/anual, os dois recibos da home (Recibo.astro), "Como começa", o que muda numa nota, as promessas no pé de outra nota e a

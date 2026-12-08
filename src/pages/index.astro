@@ -256,8 +256,11 @@ const ld = {
           var onde = getComputedStyle(palco).display === 'none' ? '.inline-phone' : '.palco';
           sec.querySelectorAll(onde + ' .so-' + outro + ' img').forEach(function (img) {
             if (getComputedStyle(img).display === 'none') return;
+            // Captura com versão escura (Tela.astro): um <picture>; vale o <source> escuro quando o media dele bate.
+            var src = img.parentElement.tagName === 'PICTURE' && img.parentElement.querySelector('source');
             var i = new Image();
-            i.sizes = img.sizes; i.srcset = img.srcset; i.src = img.src;
+            i.sizes = img.sizes;
+            if (src && matchMedia(src.media).matches) i.srcset = src.srcset; else { i.srcset = img.srcset; i.src = img.src; }
           });
         }
         ap0.addEventListener('pointerenter', preCarregar);
