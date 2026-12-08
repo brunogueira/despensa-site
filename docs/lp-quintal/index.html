@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duas propostas de landing page | Despensa</title>
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191712" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="comum.css">
+<script src="comum.js"></script>
+<style>
+section { padding-block: clamp(36px, 6vw, 64px); }
+.cab { padding-top: clamp(28px, 5vw, 56px); }
+.cab h1 { font-size: clamp(2.8rem, 1.2rem + 6vw, 5rem); }
+.duas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 900px) { .duas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { display: grid; gap: 14px; align-content: start; padding: 20px; border-radius: var(--r-xl); background: var(--card); box-shadow: inset 0 0 0 1px var(--divider), var(--shadow-1); }
+.card h2 { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); }
+.card p { margin: 0; color: var(--text-2); }
+.card .de { font: 600 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--primary); }
+.shots { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.shots img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--divider), var(--shadow-1); }
+.shots .d { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.shots .m { aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
+.tema-claro, .tema-escuro { display: block; }
+.tema-escuro { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tema-claro { display: none; } :root:not([data-theme="light"]) .tema-escuro { display: block; } }
+:root[data-theme="dark"] .tema-claro { display: none; }
+:root[data-theme="dark"] .tema-escuro { display: block; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 12px 10px; border-top: 1px solid var(--divider); }
+th { font: 600 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.tw { overflow-x: auto; }
+.tw table { min-width: 560px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" aria-label="Despensa"><svg viewBox="212 140 600 740" aria-hidden="true" focusable="false"><path d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/></svg>Despensa</a>
+  <div class="top-acoes"><button class="tema-btn" id="tema-btn" type="button" data-tema="auto" aria-label="Tema: automático, segue o aparelho. Mudar para claro" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-auto"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g><g class="i-claro"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><g class="i-escuro"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g></svg>
+  </button></div>
+</div></header>
+<main class="wrap">
+  <section class="cab">
+    <span class="eyebrow">Cartão #830 · rascunho para escolha</span>
+    <h1>Duas <em>landing pages</em> para a Despensa</h1>
+    <p class="lead">Dois conceitos das propostas de LP da Quintal Apps, refeitos com a identidade da Despensa: papel, marca-texto, Fraunces e recibos. Abra as duas, mexa nas demonstrações e use o botão de tema.</p>
+  </section>
+  <section class="duas" aria-label="As propostas">
+    <article class="card">
+      <span class="de">De "Jogue agora" (P4)</span>
+      <h2>1. Experimente agora</h2>
+      <p>O topo já é uma demonstração: escaneie uma nota de exemplo, veja a lista se preencher e jogue "Onde o arroz sai mais barato?", com o histórico de preços como resposta. Abaixo, o resto da página em blocos curtos.</p>
+      <div class="shots">
+        <picture><img class="d tema-claro" src="img/experimente-1280-claro.jpg" alt="Experimente agora no desktop, tema claro: nota fiscal de exemplo ao lado da lista"><img class="d tema-escuro" src="img/experimente-1280-escuro.jpg" alt="Experimente agora no desktop, tema escuro"></picture>
+        <picture><img class="m tema-claro" src="img/experimente-390-claro.jpg" alt="Experimente agora no celular, tema claro"><img class="m tema-escuro" src="img/experimente-390-escuro.jpg" alt="Experimente agora no celular, tema escuro"></picture>
+      </div>
+      <div class="btns"><a class="btn" href="experimente/index.html">Abrir a proposta</a><a class="btn sec" href="img/experimente-1280-claro-jogo.jpg">Ver o mini jogo</a></div>
+    </article>
+    <article class="card">
+      <span class="de">Da Mistura A (tela inicial)</span>
+      <h2>2. Tela inicial</h2>
+      <p>A primeira dobra é uma grade de blocos, como a tela inicial de um celular: lista que dá para marcar, tendência de preço, a casa, o CPF, planos e a nota para escanear. Uma dock fixa leva à Play, planos, perguntas e contato. Cada bloco abre um painel.</p>
+      <div class="shots">
+        <picture><img class="d tema-claro" src="img/tela-inicial-1280-claro.jpg" alt="Tela inicial no desktop, tema claro: grade de blocos"><img class="d tema-escuro" src="img/tela-inicial-1280-escuro.jpg" alt="Tela inicial no desktop, tema escuro"></picture>
+        <picture><img class="m tema-claro" src="img/tela-inicial-390-claro.jpg" alt="Tela inicial no celular, tema claro"><img class="m tema-escuro" src="img/tela-inicial-390-escuro.jpg" alt="Tela inicial no celular, tema escuro"></picture>
+      </div>
+      <div class="btns"><a class="btn" href="tela-inicial/index.html">Abrir a proposta</a><a class="btn sec" href="tela-inicial/index.html#planos">Abrir já no painel de planos</a></div>
+    </article>
+  </section>
+  <section aria-labelledby="h-comp">
+    <h2 id="h-comp" style="font-size:2rem">Lado a lado</h2>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Experimente agora</th><th>Tela inicial</th></tr></thead>
+      <tbody>
+        <tr><th>Primeira impressão</th><td>Uma nota para tocar e um jogo: mostra o produto.</td><td>Um painel de tudo o que o app faz, de uma vez.</td></tr>
+        <tr><th>Página</th><td>Rola: demonstração, jogo, como funciona, casa, CPF, planos, perguntas, Play.</td><td>Quase uma tela só; o resto abre em painéis.</td></tr>
+        <tr><th>Painéis</th><td>Não tem.</td><td>Oito painéis, folha de baixo no celular.</td></tr>
+        <tr><th>Para o Google e para quem não usa JS</th><td>Texto na página, FAQ visível.</td><td>Parte do conteúdo fica em painéis, só depois do toque.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota-rodape" style="margin-top:16px">Todos os nomes, preços e notas das demonstrações são fictícios. Detalhes, prós, contras e perguntas abertas em <a href="proposta.md">proposta.md</a>.</p>
+  </section>
+</main>
+</body>
+</html>

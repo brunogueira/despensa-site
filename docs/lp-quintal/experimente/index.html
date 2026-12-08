@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimente agora | Despensa (proposta de landing page)</title>
+<meta name="description" content="Escaneie uma nota fiscal de exemplo, veja a lista se preencher e jogue o palpite do preço. Despensa: lista de compras da casa que lê a nota fiscal. Grátis no Android.">
+<meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191712" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="../comum.css">
+<script src="../comum.js"></script>
+<style>
+html { scroll-padding-top: 76px; }
+section { padding-block: clamp(48px, 7vw, 88px); }
+section + section { border-top: 1px solid var(--divider); }
+
+/* ===== Topo: a demonstração ===== */
+.hero { padding-block: clamp(28px, 5vw, 64px) clamp(48px, 7vw, 96px); position: relative; overflow: clip; }
+.hero::before { content: ""; position: absolute; inset: -10% -10% auto auto; width: min(760px, 90vw); height: 560px; border-radius: 50%; background: radial-gradient(closest-side, var(--hero-glow), transparent); pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
+.hero h1 { margin-bottom: 20px; }
+.hero .lead { max-width: 30ch; margin-bottom: 20px; }
+.passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 34ch; }
+.passos li { display: flex; align-items: center; gap: 12px; color: var(--text-2); font-size: .98rem; line-height: 1.35; }
+.passos .n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--primary); color: var(--primary); font: 700 .8rem/1 var(--mono); }
+.demo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; align-items: start; }
+@media (min-width: 740px) { .demo { grid-template-columns: 292px minmax(0, 1fr); justify-items: stretch; gap: 32px; } }
+.nota { display: grid; justify-items: center; gap: 22px; }
+.nota .receipt { transform: rotate(-2deg); transform-origin: 30% 20%; }
+@media (prefers-reduced-motion: no-preference) { .nota .receipt { animation: nota-entra 700ms var(--ease-out) backwards; } }
+@keyframes nota-entra { from { opacity: 0; transform: rotate(-2deg) translateY(26px); } }
+.nota .btn { min-width: 220px; }
+.nota[data-estado="lendo"] .btn { background: var(--primary-soft); color: var(--primary-strong); }
+.nota .paper .r { padding-block: 5px; }
+
+/* Cartão da lista (o app, desenhado em CSS com os tokens; as capturas reais ficam em "Como funciona") */
+.lcard { width: 100%; max-width: 420px; justify-self: center; background: var(--card); border-radius: var(--r-xl); padding: 18px 16px 16px; box-shadow: var(--shadow-phone), inset 0 0 0 1px var(--divider); }
+.lcard .cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px 12px; }
+.lcard .cab h2 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.1; }
+.lcard .cab small { display: block; color: var(--text-2); font-size: .8125rem; margin-top: 2px; }
+.lcard .avs { display: flex; flex: none; }
+.lcard .avs .av { width: 34px; height: 34px; font-size: .9rem; }
+.lcard .avs .av + .av { margin-left: -8px; background: var(--surface-strong); color: var(--text); }
+.lcard ul { list-style: none; margin: 0; padding: 0; min-height: 270px; display: grid; align-content: start; gap: 8px; }
+.lcard .vazia { display: grid; place-items: center; gap: 10px; min-height: 270px; padding: 24px; border-radius: var(--r-lg); border: 1.5px dashed var(--divider); color: var(--text-2); text-align: center; line-height: 1.4; }
+.lcard .vazia svg { width: 32px; height: 32px; color: var(--primary); }
+.lcard[data-cheia="1"] .vazia { display: none; }
+.lcard[data-cheia="0"] ul { display: none; }
+.it { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); min-height: 50px; }
+.it .bola { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+.it .bola svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.it .nm { min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.it .pr { position: relative; z-index: 0; font: 700 .9rem/1 var(--mono); font-variant-numeric: tabular-nums; padding: 4px 4px; white-space: nowrap; }
+.it .mk { position: absolute; inset: 0; background: var(--marker); z-index: -1; border-radius: 3px; transform-origin: 0 50%; opacity: .9; color: var(--paper-ink); }
+.it .pr { color: var(--paper-ink); }
+.js .it:not(.pronto) .mk { transform: scaleX(0); }
+.js .it:not(.pronto) .pr { color: var(--text-2); }
+@media (prefers-reduced-motion: no-preference) { .it .mk { transition: transform 360ms var(--ease-out); } .it .pr { transition: color 200ms; } }
+.lcard .tt[hidden], .lcard .dica[hidden] { display: none; }
+.lcard .tt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 14px 14px 4px; border-top: 1px dashed var(--divider); }
+.lcard .tt span { color: var(--text-2); }
+.lcard .tt b { font-size: 1.5rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.lcard .dica { margin: 8px 14px 0; font-size: .875rem; color: var(--text-2); }
+
+/* ===== Mini jogo ===== */
+.jogo .cab { display: grid; gap: 8px; max-width: 760px; }
+.jogo h2 { margin-bottom: .3em; }
+.placar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0 22px; font: 500 .8125rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.placar b { color: var(--text); font-weight: 700; }
+.placar .pts { display: inline-flex; gap: 6px; }
+.placar .pts i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--text-2); }
+.placar .pts i.ok { background: var(--primary); border-color: var(--primary); }
+.placar .pts i.no { background: var(--text-2); border-color: var(--text-2); }
+.placar .pts i.at { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.merc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) { .merc { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mb { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 14px 16px; border-radius: var(--r-lg); border: 0; background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--divider), var(--shadow-1); }
+.mb .lj { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-strong); }
+.mb .lj svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mb strong { display: block; font-size: 1.05rem; line-height: 1.2; }
+.mb .rs { display: block; margin-top: 4px; font: 600 .8rem/1.3 var(--mono); letter-spacing: .02em; color: var(--text-2); min-height: 1.3em; }
+@media (hover: hover) { .mb:not([aria-disabled="true"]):hover { box-shadow: inset 0 0 0 2px var(--primary), var(--shadow-1); } }
+@media (prefers-reduced-motion: no-preference) { .mb { transition: transform 160ms var(--ease-out), box-shadow 160ms; } .mb:not([aria-disabled="true"]):active { transform: scale(.98); } }
+.mb[aria-disabled="true"] { cursor: default; }
+.mb.venc { box-shadow: inset 0 0 0 2.5px var(--primary); background: var(--primary-soft); }
+.mb.venc .rs { color: var(--primary-strong); }
+.mb.errou { box-shadow: inset 0 0 0 2.5px var(--text-2); }
+.mb.fora { opacity: .75; }
+.mb .sel { display: none; width: fit-content; margin-bottom: 6px; font: 700 .68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: 4px 7px; border-radius: 4px; }
+.mb.venc .sel { display: inline-flex; align-items: center; gap: 4px; background: var(--primary); color: var(--on-primary); }
+.mb.errou .sel { display: inline-flex; background: var(--text-2); color: var(--bg); }
+.mb .sel svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.resp { margin-top: 24px; display: grid; gap: 18px; }
+.resp[hidden] { display: none; }
+@media (min-width: 900px) { .resp { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; align-items: start; } }
+.gr { background: var(--card); border-radius: var(--r-lg); padding: 14px 14px 12px; box-shadow: inset 0 0 0 1px var(--divider); }
+.gr h3 { font: 600 .75rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin: 0 0 8px 4px; }
+.gr svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gr .eixo { font: 500 11.5px var(--mono); fill: var(--text-2); }
+.gr .grade { stroke: var(--divider); stroke-width: 1; }
+.gr .vv { font: 700 12px var(--mono); }
+.leg { list-style: none; display: grid; gap: 6px; margin: 10px 4px 0; padding: 0; font-size: .875rem; }
+.leg li { display: flex; align-items: center; gap: 10px; }
+.leg svg { width: 34px; height: 10px; flex: none; }
+.leg b { margin-left: auto; font: 700 .8125rem var(--mono); font-variant-numeric: tabular-nums; }
+.txt-r p { margin: 0 0 .8em; }
+.txt-r .tit { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: .5em; }
+.txt-r .tit svg { width: 28px; height: 28px; flex: none; fill: none; stroke: var(--primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.txt-r .tit.no svg { stroke: var(--text-2); }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.final { background: var(--ink-bg); color: var(--ink-text); border-radius: var(--r-xl); padding: 28px 24px; }
+.final h3 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); margin-bottom: .3em; }
+.final p { color: var(--ink-muted); max-width: 46ch; }
+.final .btn.sec { color: var(--ink-text); box-shadow: inset 0 0 0 1.5px var(--ink-muted); }
+.final .btn.sec:hover { background: color-mix(in srgb, var(--ink-text) 10%, transparent); }
+
+/* ===== Blocos curtos ===== */
+.sec-cab { max-width: 760px; margin-bottom: 36px; }
+.sec-cab h2 { margin: 0; }
+.tres { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+@media (min-width: 820px) { .tres { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+.pq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 22px 20px; background: var(--card); border-radius: var(--r-xl); box-shadow: inset 0 0 0 1px var(--divider); }
+.pq .no { font: 600 .75rem/1 var(--mono); letter-spacing: .1em; color: var(--primary); }
+.pq h3 { margin: 0; font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.02em; }
+.pq p { margin: 0; color: var(--text-2); }
+.pq .phone { --w: 200px; justify-self: center; margin-top: 6px; }
+@media (min-width: 820px) { .pq .phone { --w: 100%; max-width: 230px; } }
+
+.casa-g { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+@media (min-width: 900px) { .casa-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+.casa-g h2 { margin-bottom: .4em; }
+.feed { list-style: none; margin: 0; padding: 18px 16px; display: grid; gap: 10px; background: var(--card); border-radius: var(--r-xl); box-shadow: var(--shadow-phone), inset 0 0 0 1px var(--divider); max-width: 460px; }
+.feed .cab { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 6px; font: 600 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.feed .cab .avs { display: flex; }
+.feed .cab .av { width: 34px; height: 34px; font-size: .9rem; }
+.feed .cab .av + .av { margin-left: -8px; background: var(--surface-strong); color: var(--text); }
+.feed li.ev { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface); line-height: 1.3; }
+.feed li.ev .av { width: 34px; height: 34px; font-size: .9rem; box-shadow: none; }
+.feed li.ev.leo .av { background: var(--surface-strong); color: var(--text); }
+.feed li.ev small { display: block; color: var(--text-2); font-size: .8125rem; }
+.js .feed li.ev { opacity: 0; transform: translateY(12px); }
+.js .feed.ver li.ev { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) { .js .feed li.ev { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); } .feed li.ev:nth-of-type(2) { transition-delay: 250ms; } .feed li.ev:nth-of-type(3) { transition-delay: 600ms; } }
+.lista-pts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.lista-pts li { display: flex; gap: 12px; align-items: flex-start; color: var(--text-2); }
+.lista-pts svg { width: 20px; height: 20px; margin-top: 2px; flex: none; fill: none; stroke: var(--primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.cpf-band { background: var(--ink-bg); color: var(--ink-text); border-top: 0 !important; }
+.cpf-band h2 em { color: var(--primary-on-ink); }
+.cpf-band .eyebrow { color: var(--primary-on-ink); }
+.cpf-band .lead { color: var(--ink-muted); }
+.cpf-g { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (min-width: 900px) { .cpf-g { grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; } }
+.trecho { justify-self: center; transform: rotate(2deg); }
+.js .trecho:not(.ver) .tarja { transform: scaleX(0); }
+.js .trecho:not(.ver) .ds { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .trecho .tarja { transition: transform 700ms var(--ease-in-out) 300ms; } .trecho .ds { transition: opacity 400ms 900ms; } }
+.prom { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 28px; }
+@media (min-width: 640px) { .prom { grid-template-columns: 1fr 1fr; } }
+.prom li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; color: var(--ink-muted); line-height: 1.4; }
+.prom b { color: var(--ink-text); font-weight: 600; }
+.prom svg { width: 24px; height: 24px; margin-top: 1px; fill: none; stroke: var(--primary-on-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.recibos { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 44px; }
+@media (min-width: 760px) { .recibos { grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; align-items: start; gap: 64px; } }
+.recibos .recibo:nth-child(1) { transform: rotate(-1deg); }
+.recibos .recibo:nth-child(2) { transform: rotate(1deg); }
+.planos-nota { text-align: center; margin: 40px auto 0; max-width: 50ch; color: var(--text-2); }
+
+.faq { max-width: 820px; }
+.faq details { border-top: 1px solid var(--divider); }
+.faq details:last-child { border-bottom: 1px solid var(--divider); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 4px; cursor: pointer; font-weight: 600; list-style: none; line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 2.5px solid var(--primary); border-bottom: 2.5px solid var(--primary); transform: rotate(45deg) translateY(-3px); }
+.faq details[open] summary::after { transform: rotate(225deg); }
+@media (prefers-reduced-motion: no-preference) { .faq summary::after { transition: transform 240ms var(--ease-out); } }
+.faq details > div { padding: 0 4px 18px; color: var(--text-2); max-width: 64ch; }
+.faq details > div p { margin: 0 0 .7em; }
+
+.fim { text-align: center; }
+.fim h2 { max-width: 14ch; margin-inline: auto; }
+.fim .stores { justify-content: center; }
+</style>
+</head>
+<body>
+<a class="skip" href="#jogo">Pular para o mini jogo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Despensa, início">
+      <svg viewBox="212 140 600 740" aria-hidden="true" focusable="false"><path d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+      Despensa
+    </a>
+    <div class="top-acoes">
+      <a class="l hide-sm" href="#como-funciona">Como funciona</a>
+      <a class="l hide-sm" href="#planos">Planos</a>
+      <a class="l" href="#perguntas">Perguntas</a>
+      <button class="tema-btn" id="tema-btn" type="button" data-tema="auto" aria-label="Tema: automático, segue o aparelho. Mudar para claro" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="i-auto"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
+          <g class="i-claro"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+          <g class="i-escuro"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- 1. Topo: a página já é a demonstração -->
+  <section class="hero" aria-labelledby="h-topo">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Experimente agora</span>
+        <h1 id="h-topo">Escaneie a nota. <em>Veja a lista.</em></h1>
+        <p class="lead">Lista de compras da casa que lê a nota fiscal. Toque em escanear e veja como é.</p>
+        <ol class="passos">
+          <li><span class="n" aria-hidden="true">1</span>Escaneie a nota de exemplo.</li>
+          <li><span class="n" aria-hidden="true">2</span>Veja os itens e os preços entrarem na lista.</li>
+          <li><span class="n" aria-hidden="true">3</span>Chute onde o arroz sai mais barato.</li>
+        </ol>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="nota" id="nota" data-estado="parado">
+          <div class="receipt">
+            <div class="rshadow" aria-hidden="true"></div>
+            <div class="paper">
+              <div class="beam-box" aria-hidden="true"><div class="beam"></div></div>
+              <div class="hd">
+                <svg viewBox="212 140 600 740" aria-hidden="true" focusable="false"><path d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/></svg>
+                <div><b>Mercado do bairro</b><small>Nota de exemplo · dados fictícios</small></div>
+              </div>
+              <div class="r"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="n">Arroz tipo 1 5kg</span><span class="dl"></span><b class="pr"><span class="mk"></span>27,90</b></div>
+              <div class="r"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="n">Feijão carioca 1kg</span><span class="dl"></span><b class="pr"><span class="mk"></span>8,49</b></div>
+              <div class="r"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="n">Leite integral 1L</span><span class="dl"></span><b class="pr"><span class="mk"></span>4,69</b></div>
+              <div class="r"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="n">Café tradicional 500g</span><span class="dl"></span><b class="pr"><span class="mk"></span>23,90</b></div>
+              <div class="r"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="n">Pão de forma 500g</span><span class="dl"></span><b class="pr"><span class="mk"></span>7,90</b></div>
+              <div class="cpf"><span class="lb">CPF</span><span class="val"><s>···.···.···-··</s><i class="tarja"></i></span><span class="ds">Descartado</span></div>
+              <div class="tot"><span>Total pago</span><b class="pr"><span class="mk"></span>R$ 72,88</b></div>
+            </div>
+          </div>
+          <button class="btn" type="button" data-ler>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg>
+            <span class="rot">Escanear a nota</span>
+          </button>
+        </div>
+
+        <div class="lcard" data-cheia="0" id="lcard">
+          <div class="cab">
+            <div><h2>Lista da casa</h2><small id="lc-sub">Aguardando a nota</small></div>
+            <div class="avs" aria-hidden="true"><span class="av">A</span><span class="av">L</span></div>
+          </div>
+          <div class="vazia" id="vazia">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg>
+            <p style="margin:0">Escaneie a nota ao lado e os itens descem para cá.</p>
+          </div>
+          <ul id="itens" aria-label="Itens da nota"></ul>
+          <div class="tt" id="tt" hidden><span>Total</span><b id="tt-v">R$ 0,00</b></div>
+          <p class="dica" id="dica" hidden>A Despensa preenche a compra e você só confere.</p>
+        </div>
+        <p class="ler-estado" id="estado" role="status" style="grid-column: 1 / -1; justify-self: center; margin: 0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Mini jogo -->
+  <section class="jogo" id="jogo" aria-labelledby="h-jogo">
+    <div class="wrap">
+      <div class="cab">
+        <span class="eyebrow">Mini jogo</span>
+        <h2 id="h-jogo">Onde <em id="j-prod">o arroz</em> sai mais barato?</h2>
+        <p class="lead">Chute o mercado. A resposta vem do histórico de preços, com notas de exemplo.</p>
+      </div>
+      <div class="placar" id="placar" aria-live="polite"></div>
+      <div id="jogo-area">
+        <noscript><p class="muted">O mini jogo precisa de JavaScript. No app, a comparação entre mercados aparece sozinha para cada produto que você já comprou.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Como funciona -->
+  <section id="como-funciona" aria-labelledby="h-como">
+    <div class="wrap">
+      <div class="sec-cab">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="h-como">Do mercado para a lista, em <em>três passos.</em></h2>
+      </div>
+      <ol class="tres" style="list-style:none;padding:0;margin:0">
+        <li class="pq">
+          <span class="no" aria-hidden="true">01</span>
+          <h3>A lista da casa</h3>
+          <p>Todo mundo que mora junto vê a mesma lista. Quem passa no mercado marca o que já pegou.</p>
+          <div class="phone"><img class="tela-claro" src="../telas/lista.png" width="600" height="1200" loading="lazy" alt="Lista Mercado da semana no Android: item em aberto e itens já no carrinho, com o total estimado"><img class="tela-escuro" src="../telas/escuro-lista.png" width="600" height="1200" loading="lazy" alt="Lista Mercado da semana no Android: item em aberto e itens já no carrinho, com o total estimado"></div>
+        </li>
+        <li class="pq">
+          <span class="no" aria-hidden="true">02</span>
+          <h3>Leia a nota fiscal</h3>
+          <p>Aponte a câmera para o QR Code da nota (NFC-e). A Despensa preenche a compra e você só confere.</p>
+          <div class="phone"><img class="tela-claro" src="../telas/compra-detalhe.png" width="600" height="1200" loading="lazy" alt="Compra aberta no Android, com a nota já lida: mercado, total, forma de pagamento e itens"><img class="tela-escuro" src="../telas/escuro-compra-detalhe.png" width="600" height="1200" loading="lazy" alt="Compra aberta no Android, com a nota já lida: mercado, total, forma de pagamento e itens"></div>
+        </li>
+        <li class="pq">
+          <span class="no" aria-hidden="true">03</span>
+          <h3>Veja os preços</h3>
+          <p>Cada nota alimenta o histórico. Você vê se o arroz subiu e em qual mercado cada item sai mais barato.</p>
+          <div class="phone"><img class="tela-claro" src="../telas/precos.png" width="600" height="1200" loading="lazy" alt="Preço de um produto no Android: último, menor e maior preço pagos, média e histórico ao longo do tempo"><img class="tela-escuro" src="../telas/escuro-precos.png" width="600" height="1200" loading="lazy" alt="Preço de um produto no Android: último, menor e maior preço pagos, média e histórico ao longo do tempo"></div>
+        </li>
+      </ol>
+      <p class="nota-rodape" style="margin-top:20px">Telas do app com dados de exemplo.</p>
+    </div>
+  </section>
+
+  <!-- 4. A casa -->
+  <section id="casa" aria-labelledby="h-casa">
+    <div class="wrap casa-g">
+      <div>
+        <span class="eyebrow">A casa</span>
+        <h2 id="h-casa">Todo mundo na <em>mesma lista.</em></h2>
+        <p class="lead">Quem mora junto vê o que o outro já pegou, na hora. Sem repetir item, sem perguntar no grupo.</p>
+        <ul class="lista-pts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Várias listas: mercado, feira, farmácia, churrasco.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Convide alguém de fora para uma lista só. O código vale por 30 minutos e você aprova quem entra.</li>
+        </ul>
+      </div>
+      <ul class="feed" data-ao-ver aria-label="Exemplo de atividade na lista da casa">
+        <li class="cab" style="display:flex"><span>Lista da casa · exemplo</span><span class="avs" aria-hidden="true"><span class="av">A</span><span class="av">L</span></span></li>
+        <li class="ev leo"><span class="av" aria-hidden="true">L</span><span>Léo marcou <b>Leite integral 1L</b><small>no carrinho</small></span></li>
+        <li class="ev"><span class="av" aria-hidden="true">A</span><span>Ana adicionou <b>Pão de forma 500g</b><small>à lista</small></span></li>
+        <li class="ev leo"><span class="av" aria-hidden="true">L</span><span>Léo marcou <b>Café tradicional 500g</b><small>no carrinho</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. CPF -->
+  <section class="cpf-band" id="cpf" aria-labelledby="h-cpf">
+    <div class="wrap cpf-g">
+      <div>
+        <span class="eyebrow">Privacidade</span>
+        <h2 id="h-cpf">Nunca guardamos o <em>CPF.</em></h2>
+        <p class="lead">Ele aparece na nota, mas a Despensa o descarta na leitura.</p>
+        <ul class="prom">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg><span><b>Sem anúncios</b> e sem venda de dados.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M4 4l16 16"/></svg><span><b>Funciona sem internet.</b> Seus dados ficam primeiro no seu aparelho.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3zM9 12l2 2 4-4"/></svg><span><b>Não rastreamos você</b> entre apps.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span><b>Apague tudo quando quiser.</b> Conta e dados, de uma vez.</span></li>
+        </ul>
+      </div>
+      <div class="receipt trecho" data-ao-ver>
+        <div class="rshadow" aria-hidden="true"></div>
+        <div class="paper" role="img" aria-label="Trecho de nota fiscal de exemplo: o CPF é coberto por uma tarja, com a indicação de descartado">
+          <div class="hd" aria-hidden="true"><div><b>Nota fiscal eletrônica</b><small>NFC-e · trecho de exemplo</small></div></div>
+          <div aria-hidden="true">
+            <div class="sum"><span>Total pago</span><span>72,88</span></div>
+            <div class="sum"><span>Pagamento</span><span>Cartão</span></div>
+            <div class="cpf"><span class="lb">CPF</span><span class="val"><s>···.···.···-··</s><i class="tarja"></i></span><span class="ds">Descartado</span></div>
+            <div class="sum"><span>Itens lidos</span><span>5</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Planos -->
+  <section id="planos" aria-labelledby="h-planos">
+    <div class="wrap">
+      <div class="sec-cab" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">Planos</span>
+        <h2 id="h-planos">Grátis para a casa. <em>Completo</em> se quiser mais.</h2>
+      </div>
+      <div class="recibos">
+        <article class="receipt recibo" aria-labelledby="pl-g">
+          <div class="rshadow" aria-hidden="true"></div>
+          <div class="paper">
+            <div class="hd"><svg viewBox="212 140 600 740" aria-hidden="true" focusable="false"><path d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/></svg><div><h3 id="pl-g">Grátis</h3><small>Para a casa se apaixonar.</small></div></div>
+            <dl class="itens">
+              <div><dt>Pessoas na casa</dt><dd>até 3</dd></div>
+              <div><dt>Listas ativas</dt><dd>até 5</dd></div>
+              <div><dt>Convidados por lista</dt><dd>até 5</dd></div>
+              <div><dt>Leitura de notas</dt><dd>sem limite</dd></div>
+              <div><dt>Histórico de preços</dt><dd>3 meses</dd></div>
+              <div><dt>Exportar em CSV</dt><dd>tudo</dd></div>
+            </dl>
+            <p class="tot" style="margin:0"><span>Total</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 0,00</b></p>
+          </div>
+        </article>
+        <article class="receipt recibo" aria-labelledby="pl-c">
+          <div class="rshadow" aria-hidden="true"></div>
+          <div class="paper">
+            <div class="hd"><svg viewBox="212 140 600 740" aria-hidden="true" focusable="false"><path d="M 212,140 L 812,140 L 812,880 L 752,828 L 692,880 L 632,828 L 572,880 L 512,828 L 452,880 L 392,828 L 332,880 L 272,828 L 212,880 L 212,140 Z M 290,475 L 360,405 L 430,485 L 740,320 L 805,385 L 430,690 L 290,545 Z" fill="currentColor" fill-rule="evenodd"/></svg><div><h3 id="pl-c">Completo</h3><small>Tudo do plano grátis, e mais.</small></div><p class="carimbo">7 dias grátis</p></div>
+            <dl class="itens">
+              <div><dt>Vale para</dt><dd>a casa toda</dd></div>
+              <div><dt>Pessoas na casa</dt><dd>até 10</dd></div>
+              <div><dt>Listas ativas</dt><dd>ilimitadas</dd></div>
+              <div><dt>Convidados por lista</dt><dd>até 50</dd></div>
+              <div><dt>Histórico de preços</dt><dd>completo</dd></div>
+              <div><dt>Comparar mercados</dt><dd>com gráficos</dd></div>
+              <div><dt>Alertas de preço</dt><dd>em breve</dd></div>
+            </dl>
+            <p class="sum"><span>No plano anual</span><span>R$ 71,99 por ano</span></p>
+            <p class="tot" style="margin:0"><span>A partir de</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 6,00 <small>por mês</small></b></p>
+            <p class="pe">Mensal: R$ 9,99. O teste de 7 dias grátis é do plano anual.</p>
+          </div>
+        </article>
+      </div>
+      <p class="planos-nota">Uma assinatura vale para a casa toda. O preço que vale é o que a loja mostra antes de você assinar.</p>
+    </div>
+  </section>
+
+  <!-- 7. Perguntas -->
+  <section id="perguntas" aria-labelledby="h-perg">
+    <div class="wrap">
+      <div class="sec-cab"><span class="eyebrow">Perguntas</span><h2 id="h-perg">O que mais <em>perguntam.</em></h2></div>
+      <div class="faq">
+        <details><summary>Quais notas o app lê?</summary><div><p>A NFC-e, a nota do mercado com QR Code. A leitura já foi conferida com notas do Paraná, de Pernambuco, do Rio de Janeiro, do Rio Grande do Sul e de São Paulo.</p><p>Nos outros estados, o app tenta ler a nota e, se não conseguir, pede uma foto dela. No Distrito Federal, o app lê a nota pela consulta da Fazenda, depois de uma verificação de segurança, e a foto fica como alternativa.</p></div></details>
+        <details><summary>O CPF da nota fica guardado?</summary><div><p>Nunca. Ele é descartado na leitura.</p></div></details>
+        <details><summary>Preciso de conta?</summary><div><p>Não para começar: a lista, a leitura da nota e os preços funcionam sem conta, no seu celular. Para dividir a lista com a casa e convidar pessoas, entre com a sua conta Google.</p></div></details>
+        <details><summary>Custa algo?</summary><div><p>Para a casa, não: lista, convites e leitura de notas sem limite são grátis, sem anúncios. O plano completo é opcional: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis no anual. Se uma pessoa da casa assina, a casa toda usa.</p></div></details>
+        <details><summary>Tem para iPhone?</summary><div><p>Ainda não. Hoje a Despensa está na Google Play, para Android. A versão para iPhone ainda não tem data na App Store.</p></div></details>
+        <details><summary>Quem vê minha lista?</summary><div><p>Só quem mora na sua casa e quem você convidar, e convidados veem só a lista escolhida.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Botão da Play -->
+  <section class="fim" id="baixar" aria-labelledby="h-fim">
+    <div class="wrap">
+      <h2 id="h-fim">Leia a sua <em>primeira nota.</em></h2>
+      <p class="lead" style="margin-inline:auto;max-width:34ch">Grátis e sem anúncios, na Google Play.</p>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.brunogueira.despensa"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg><span class="txt"><small>Disponível no</small><strong>Google Play</strong></span></a>
+      </div>
+      <p class="ios-breve">No iPhone, em breve.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Despensa · telas e notas com dados de exemplo</span>
+    <ul>
+      <li><a href="https://despensa.online/privacidade/">Privacidade</a></li>
+      <li><a href="https://despensa.online/termos/">Termos</a></li>
+      <li><a href="mailto:despensa.lista@gmail.com">Fale com a gente</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var brl = function (n) { return n.toFixed(2).replace('.', ','); };
+
+  /* ---------- Demonstração: a nota vira lista ---------- */
+  var raiz = document.getElementById('nota'), card = document.getElementById('lcard'), ul = document.getElementById('itens');
+  var tt = document.getElementById('tt'), ttv = document.getElementById('tt-v'), dica = document.getElementById('dica'), est = document.getElementById('estado'), sub = document.getElementById('lc-sub');
+  var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var cont = 0;
+  function encher() {
+    var rows = [].slice.call(raiz.querySelectorAll('.r')), soma = 0;
+    ul.innerHTML = '';
+    var lis = rows.map(function (r) {
+      var nome = r.querySelector('.n').textContent, preco = r.querySelector('.pr').textContent.trim();
+      soma += parseFloat(preco.replace(',', '.'));
+      var li = document.createElement('li'); li.className = 'it';
+      li.innerHTML = '<span class="bola">' + CHECK + '</span><span class="nm"></span><b class="pr"><span class="mk"></span>' + preco + '</b>';
+      li.querySelector('.nm').textContent = nome;
+      ul.appendChild(li); return li;
+    });
+    card.setAttribute('data-cheia', '1');
+    var rapido = Despensa.reduz();
+    lis.forEach(function (li, i) {
+      var de = rows[i].getBoundingClientRect(), para = li.getBoundingClientRect();
+      if (!rapido) {
+        li.animate([{ transform: 'translate(' + (de.left - para.left) + 'px,' + (de.top - para.top) + 'px) scale(.92)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 720, delay: i * 120, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' });
+        setTimeout(function () { li.classList.add('pronto'); }, i * 120 + 560);
+      } else li.classList.add('pronto');
+    });
+    var fim = rapido ? 0 : lis.length * 120 + 700;
+    tt.hidden = false; dica.hidden = false;
+    sub.textContent = lis.length + ' itens da nota';
+    if (rapido) ttv.textContent = 'R$ ' + brl(soma);
+    else {
+      var t0 = performance.now(), dur = 700, atraso = lis.length * 120;
+      (function passo(t) {
+        var k = Math.min(1, Math.max(0, (t - t0 - atraso) / dur)); k = 1 - Math.pow(1 - k, 3);
+        ttv.textContent = 'R$ ' + brl(soma * k);
+        if (k < 1) requestAnimationFrame(passo);
+      })(t0);
+    }
+    setTimeout(function () { est.textContent = 'Nota lida: ' + lis.length + ' itens na lista, total R$ ' + brl(soma) + '.'; }, fim);
+  }
+  function esvaziar() {
+    ul.innerHTML = ''; card.setAttribute('data-cheia', '0'); tt.hidden = true; dica.hidden = true; sub.textContent = 'Aguardando a nota'; est.textContent = '';
+  }
+  Despensa.nota(raiz, { aoLer: encher, aoReiniciar: esvaziar });
+
+  /* ---------- Mini jogo ---------- */
+  var MESES = ['jul', 'ago', 'set', 'out', 'nov'];
+  var M = [
+    { id: 'bairro', nome: 'Mercado do bairro', dash: '9 5' },
+    { id: 'atacado', nome: 'Atacado', dash: '' },
+    { id: 'perto', nome: 'Supermercado perto de casa', dash: '2 6' }
+  ];
+  var RODADAS = [
+    { prod: 'o arroz', nome: 'Arroz tipo 1 5kg', p: { bairro: [26.90, 27.20, 27.50, 27.90, 27.90], atacado: [27.40, 26.80, 26.10, 25.70, 25.49], perto: [24.90, 25.80, 27.60, 29.20, 29.90] } },
+    { prod: 'o café', nome: 'Café tradicional 500g', p: { bairro: [21.50, 22.40, 23.10, 23.90, 23.90], atacado: [22.90, 23.50, 23.80, 24.20, 24.50], perto: [22.60, 22.30, 22.10, 21.90, 21.90] } },
+    { prod: 'o leite', nome: 'Leite integral 1L', p: { bairro: [4.59, 4.59, 4.69, 4.69, 4.69], atacado: [4.49, 4.79, 4.89, 4.99, 5.09], perto: [4.99, 4.99, 5.19, 5.29, 5.29] } }
+  ];
+  var LOJA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.2-5h13.6L20 10M5 10v9h14v-9M9 19v-5h6v5M4 10h16"/></svg>';
+  var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var circOk = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
+  var circNo = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>';
+  var area = document.getElementById('jogo-area'), placar = document.getElementById('placar'), jprod = document.getElementById('j-prod');
+  var st = { i: 0, pts: 0, res: [], feita: false };
+
+  function ultimo(r, id) { return r.p[id][4]; }
+  function vencedor(r) { return M.slice().sort(function (a, b) { return ultimo(r, a.id) - ultimo(r, b.id); })[0]; }
+  function pintaPlacar() {
+    var h = '<span>Rodada <b>' + Math.min(st.i + 1, RODADAS.length) + '</b> de ' + RODADAS.length + '</span><span class="pts" aria-hidden="true">';
+    RODADAS.forEach(function (_, k) { h += '<i class="' + (st.res[k] === 1 ? 'ok' : st.res[k] === 0 ? 'no' : (k === st.i ? 'at' : '')) + '"></i>'; });
+    h += '</span><span>Acertos <b>' + st.pts + '</b></span>';
+    placar.innerHTML = h;
+  }
+  function rodada() {
+    var r = RODADAS[st.i]; st.feita = false;
+    jprod.textContent = r.prod;
+    pintaPlacar();
+    var h = '<p class="muted" style="margin:0 0 12px">Produto: <b>' + r.nome + '</b>. Qual mercado tem o menor preço hoje?</p><div class="merc" role="group" aria-label="Mercados">';
+    M.forEach(function (m) {
+      h += '<button type="button" class="mb" data-id="' + m.id + '"><span class="lj">' + LOJA + '</span><span><span class="sel"></span><strong>' + m.nome + '</strong><span class="rs" aria-hidden="true">&nbsp;</span></span></button>';
+    });
+    h += '</div><div class="resp" id="resp" hidden></div>';
+    area.innerHTML = h;
+    area.querySelectorAll('.mb').forEach(function (b) { b.addEventListener('click', function () { responde(b.getAttribute('data-id')); }); });
+  }
+  function responde(id) {
+    if (st.feita) return; st.feita = true;
+    var r = RODADAS[st.i], v = vencedor(r), acertou = id === v.id;
+    st.res[st.i] = acertou ? 1 : 0; if (acertou) st.pts++;
+    area.querySelectorAll('.mb').forEach(function (b) {
+      var m = M.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
+      b.setAttribute('aria-disabled', 'true');
+      b.querySelector('.rs').textContent = 'hoje R$ ' + brl(ultimo(r, m.id));
+      var sel = b.querySelector('.sel');
+      if (m.id === v.id) { b.classList.add('venc'); sel.innerHTML = OK + 'Mais barato'; }
+      else { b.classList.add('fora'); if (m.id === id) { b.classList.add('errou'); sel.textContent = 'Seu palpite'; } }
+    });
+    var ord = M.slice().sort(function (a, b) { return ultimo(r, a.id) - ultimo(r, b.id); });
+    var dif = ultimo(r, ord[1].id) - ultimo(r, ord[0].id);
+    var ini = M.slice().sort(function (a, b) { return r.p[a.id][0] - r.p[b.id][0]; })[0];
+    var msg = acertou
+      ? '<div class="tit">' + circOk + 'Acertou.</div><p><b>' + v.nome + '</b> está mais barato hoje: R$ ' + brl(ultimo(r, v.id)) + ', R$ ' + brl(dif) + ' a menos que o segundo.</p>'
+      : '<div class="tit no">' + circNo + 'Quase.</div><p>O mais barato hoje é <b>' + v.nome + '</b>, a R$ ' + brl(ultimo(r, v.id)) + '. Você escolheu o ' + M.filter(function (x) { return x.id === id; })[0].nome + ', a R$ ' + brl(ultimo(r, id)) + '.</p>';
+    if (ini.id !== v.id) msg += '<p>Em ' + MESES[0] + ', o mais barato era <b>' + ini.nome + '</b>. O preço de ontem engana, e é por isso que o histórico existe.</p>';
+    else msg += '<p>Esse mercado já era o mais barato desde ' + MESES[0] + '. O histórico mostra se o preço sobe ou se mantém.</p>';
+    msg += '<p class="nota-rodape">Preços de exemplo. No app, essa conta sai das notas que a sua casa leu.</p>';
+    var ultima = st.i === RODADAS.length - 1;
+    msg += '<div class="acoes"><button type="button" class="btn" id="prox">' + (ultima ? 'Ver o placar' : 'Próxima: ' + RODADAS[st.i + 1].nome) + '</button></div>';
+    var resp = document.getElementById('resp');
+    resp.innerHTML = '<div class="gr" id="gr"><h3>Preço de ' + r.nome + ', jul a nov</h3><div id="gsvg"></div><ul class="leg" id="leg"></ul></div><div class="txt-r" role="status" aria-live="polite">' + msg + '</div>';
+    resp.hidden = false;
+    desenha(r, v);
+    pintaPlacar();
+    document.getElementById('prox').addEventListener('click', function () { st.i++; if (st.i >= RODADAS.length) final(); else { rodada(); area.scrollIntoView({ block: 'nearest' }); } });
+    var tr = resp.querySelector('.txt-r'); tr.setAttribute('tabindex', '-1');
+    if (!Despensa.reduz()) resp.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.23,1,.32,1)' });
+    resp.scrollIntoView({ block: 'nearest', behavior: Despensa.reduz() ? 'auto' : 'smooth' });
+  }
+  function final() {
+    pintaPlacar();
+    var n = st.pts, tot = RODADAS.length;
+    var t = n === tot ? 'Acertou todas.' : n === 0 ? 'Nenhuma desta vez.' : 'Você acertou ' + n + ' de ' + tot + '.';
+    var s = n === tot ? 'Olho vivo. Mesmo assim, o preço muda a cada nota, e a Despensa guarda o histórico por você.' : 'O preço de ontem engana. A Despensa guarda o histórico de cada produto, mercado por mercado, para você não precisar lembrar.';
+    area.innerHTML = '<div class="final"><h3>' + t + '</h3><p>' + s + '</p><div class="acoes"><a class="btn" href="https://play.google.com/store/apps/details?id=com.brunogueira.despensa">Baixar na Google Play</a><button type="button" class="btn sec" id="de-novo">Jogar de novo</button></div><p class="nota-rodape" style="margin:14px 0 0">No iPhone, em breve.</p></div>';
+    jprod.textContent = 'o arroz';
+    document.getElementById('de-novo').addEventListener('click', function () { st = { i: 0, pts: 0, res: [], feita: false }; rodada(); });
+  }
+
+  /* Gráfico de linhas: uma por mercado; a mais barata hoje em verde e mais grossa, as outras em cinza com traços diferentes. */
+  var lastR = null, lastV = null;
+  function desenha(r, v) {
+    lastR = r; lastV = v;
+    var box = document.getElementById('gsvg'); if (!box) return;
+    var W = Math.max(260, Math.floor(box.clientWidth)), H = W < 460 ? 210 : 250, L = 44, R = 58, T = 14, B = 30;
+    var all = []; M.forEach(function (m) { all = all.concat(r.p[m.id]); });
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all), pad = (mx - mn) * .18 || .3, lo = mn - pad, hi = mx + pad;
+    var X = function (i) { return L + i * (W - L - R) / 4; }, Y = function (x) { return T + (hi - x) / (hi - lo) * (H - T - B); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + resumo(r) + '">';
+    for (var g = 0; g < 3; g++) { var val = lo + (hi - lo) * (g + .5) / 3, y = Y(val); s += '<line class="grade" x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '"/><text class="eixo" x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + (hi - lo > 4 ? Math.round(val) : brl(val)) + '</text>'; }
+    MESES.forEach(function (mm, i) { s += '<text class="eixo" x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + mm + '</text>'; });
+    s += '<g id="linhas">';
+    var fins = [];
+    M.forEach(function (m) {
+      var ven = m.id === v.id, d = r.p[m.id].map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p).toFixed(1); }).join(' ');
+      s += '<path d="' + d + '" fill="none" stroke="' + (ven ? 'var(--primary)' : 'var(--text-2)') + '" stroke-width="' + (ven ? 4 : 2.5) + '" stroke-linecap="round" stroke-linejoin="round"' + (m.dash ? ' stroke-dasharray="' + m.dash + '"' : '') + '/>';
+      s += '<circle cx="' + X(4) + '" cy="' + Y(r.p[m.id][4]) + '" r="' + (ven ? 5.5 : 4) + '" fill="' + (ven ? 'var(--primary)' : 'var(--bg)') + '" stroke="' + (ven ? 'var(--primary)' : 'var(--text-2)') + '" stroke-width="2"/>';
+      fins.push({ y: Y(r.p[m.id][4]), t: brl(r.p[m.id][4]), ven: ven });
+    });
+    s += '</g>';
+    fins.sort(function (a, b) { return a.y - b.y; });
+    for (var k = 1; k < fins.length; k++) if (fins[k].y - fins[k - 1].y < 15) fins[k].y = fins[k - 1].y + 15;
+    fins.forEach(function (f) { s += '<text class="vv" x="' + (X(4) + 11) + '" y="' + (f.y + 4) + '" fill="' + (f.ven ? 'var(--primary)' : 'var(--text-2)') + '">' + f.t + '</text>'; });
+    s += '</svg>';
+    box.innerHTML = s;
+    var leg = document.getElementById('leg'); leg.innerHTML = '';
+    M.forEach(function (m) {
+      var ven = m.id === v.id, li = document.createElement('li');
+      li.innerHTML = '<svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5H32" stroke="' + (ven ? 'var(--primary)' : 'var(--text-2)') + '" stroke-width="' + (ven ? 4 : 2.5) + '" stroke-linecap="round"' + (m.dash ? ' stroke-dasharray="' + m.dash + '"' : '') + '/></svg><span>' + m.nome + '</span><b>R$ ' + brl(r.p[m.id][4]) + '</b>';
+      leg.appendChild(li);
+    });
+    if (!Despensa.reduz() && !desenha.feito) {
+      var gl = document.getElementById('linhas');
+      gl.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 1100, easing: 'cubic-bezier(.65,0,.35,1)' });
+    }
+  }
+  function resumo(r) {
+    return 'Histórico de preços de jul a nov: ' + M.map(function (m) { var p = r.p[m.id]; return m.nome + ', de R$ ' + brl(p[0]) + ' para R$ ' + brl(p[4]); }).join('; ') + '.';
+  }
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (document.getElementById('gsvg') && lastR) { desenha.feito = true; desenha(lastR, lastV); desenha.feito = false; } }, 150); });
+  rodada();
+})();
+</script>
+</body>
+</html>
