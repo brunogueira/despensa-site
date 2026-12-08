@@ -101,6 +101,11 @@ const email = 'despensa.lista@gmail.com';
               var atual = d.getAttribute('data-theme') || 'auto';
               aplicar(atual);
               b.hidden = false;
+              // Telas do topo (Tela.astro): a do outro tema só baixa quando o mouse, o dedo ou o foco chega no botão, um instante antes da troca.
+              function adiantar() {
+                document.querySelectorAll('img[data-tela-topo][loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+              }
+              ['pointerenter', 'pointerdown', 'focus'].forEach(function (ev) { b.addEventListener(ev, adiantar, { once: true }); });
               b.addEventListener('click', function () {
                 atual = proximo[atual];
                 aplicar(atual);

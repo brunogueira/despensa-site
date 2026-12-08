@@ -27,6 +27,18 @@ const e = escuro ? await conjunto(escuro) : undefined;
 const height = platform === 'android' ? 1200 : 1304;
 ---
 {/* Duas <img> em vez de <picture>: o <source media> segue só o aparelho e não obedece ao botão de tema.
-     O CSS mostra a do tema efetivo; a outra fica com display: none (fora da leitura e, se lazy, nem baixa). */}
-<img class:list={['tela-clara', e && 'tem-escura']} src={c.src} srcset={c.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
-{e && <img class="tela-escura" src={e.src} srcset={e.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />}
+     O CSS mostra a do tema efetivo; a outra fica com display: none (fora da leitura e, como é lazy, nem baixa).
+     eager com versão escura (o topo da home, brunogueira/despensa#695 e #725): as duas saem lazy, para a do outro tema não baixar,
+     e o script logo abaixo põe eager só a que está à mostra. O botão de tema (Base.astro) adianta a outra quando o mouse ou o foco
+     chega nele, para a troca não piscar. Sem JS, as duas ficam lazy: a visível está no topo e baixa do mesmo jeito. */}
+<img class:list={['tela-clara', e && 'tem-escura']} src={c.src} srcset={c.srcset} sizes={sizes} width="600" height={height} alt={alt} loading={eager && !e ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} data-tela-topo={eager && e ? '' : undefined} />
+{e && <img class="tela-escura" src={e.src} srcset={e.srcset} sizes={sizes} width="600" height={height} alt={alt} loading="lazy" decoding="async" fetchpriority={eager ? 'high' : undefined} data-tela-topo={eager ? '' : undefined} />}
+{eager && e && (
+  <script is:inline>
+    (function (s) {
+      s.parentNode.querySelectorAll('img[data-tela-topo]').forEach(function (i) {
+        if (getComputedStyle(i).display !== 'none') i.loading = 'eager';
+      });
+    })(document.currentScript);
+  </script>
+)}
