@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 4 de dezembro de 2026
+Última atualização: 8 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -206,6 +206,11 @@ Por isso o app avisa disso ao mostrar a chave e você decide com quem compartilh
 Ao exportar suas compras, o arquivo é criado no aparelho e entregue ao menu de compartilhamento
 do sistema. Para onde ele vai (Arquivos, e-mail, outro app) é escolha sua; a partir daí vale a
 política do destino.
+
+### 2.7 Visitas ao site
+
+O site despensa.online conta as visitas de forma agregada com o Cloudflare Web Analytics: quantas vezes cada
+página foi aberta, **sem cookies e sem identificar quem visita**. Isso vale só para o site; o app não usa esse serviço.
 
 ## 3. O CPF do consumidor nunca é guardado
 
