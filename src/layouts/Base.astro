@@ -94,6 +94,10 @@ const email = 'despensa.lista@gmail.com';
                   document.querySelector('meta[name="color-scheme"]').setAttribute('content', t);
                   metas.forEach(function (m) { m.setAttribute('content', cores[t]); });
                 }
+                // Capturas do app (Tela.astro, <picture class="tela-tema">): o <source> escuro segue o tema efetivo.
+                document.querySelectorAll('.tela-tema source').forEach(function (src) {
+                  src.media = t === 'auto' ? '(prefers-color-scheme: dark)' : t === 'dark' ? 'all' : 'not all';
+                });
                 b.setAttribute('data-tema', t);
                 b.setAttribute('aria-label', 'Tema: ' + nomes[t] + '. ' + acao[proximo[t]]);
                 b.title = 'Tema: ' + nomes[t];
@@ -101,9 +105,15 @@ const email = 'despensa.lista@gmail.com';
               var atual = d.getAttribute('data-theme') || 'auto';
               aplicar(atual);
               b.hidden = false;
-              // Telas do topo (Tela.astro): a do outro tema só baixa quando o mouse, o dedo ou o foco chega no botão, um instante antes da troca.
+              // Adianta a tela do topo (a única eager) no outro tema quando o mouse, o dedo ou o foco chega no botão, para a troca não piscar.
               function adiantar() {
-                document.querySelectorAll('img[data-tela-topo][loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+                document.querySelectorAll('.tela-tema').forEach(function (p) {
+                  if (p.querySelector('img').loading !== 'eager') return;
+                  var src = p.querySelector('source'), img = p.querySelector('img'), escura = matchMedia(src.media).matches;
+                  var pre = new Image();
+                  pre.sizes = img.sizes;
+                  pre.srcset = escura ? img.srcset : src.srcset;
+                });
               }
               ['pointerenter', 'pointerdown', 'focus'].forEach(function (ev) { b.addEventListener(ev, adiantar, { once: true }); });
               b.addEventListener('click', function () {

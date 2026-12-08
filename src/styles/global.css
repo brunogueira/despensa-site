@@ -207,14 +207,8 @@ a.store:hover { background: var(--primary-strong); border-color: var(--primary-s
 /* Moldura do celular */
 .phone { --w: 260px; position: relative; width: var(--w); padding: 9px; background: var(--frame); border-radius: 46px; box-shadow: var(--shadow-phone), inset 0 0 0 1px var(--frame-edge); }
 .phone img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 37px; background: var(--surface); }
-/* Prints claro e escuro: só a versão do tema efetivo aparece (a outra fica fora da tela e da leitura). */
-.phone img.tela-escura { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .phone img.tela-clara.tem-escura { display: none; }
-  :root:not([data-theme="light"]) .phone img.tela-escura { display: block; }
-}
-:root[data-theme="dark"] .phone img.tela-clara.tem-escura { display: none; }
-:root[data-theme="dark"] .phone img.tela-escura { display: block; }
+/* Prints claro e escuro: um <picture> (Tela.astro) que não ocupa caixa; a <img> de dentro fica como filha direta da moldura. */
+picture.tela-tema { display: contents; }
 /* Variante Android: cantos mais retos, borda fina e furo da câmera (desenho genérico, sem marca) */
 .phone--android { position: relative; padding: 7px; border-radius: 32px; }
 .phone--android img { aspect-ratio: 600 / 1200; border-radius: 26px; }
