@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brunogueira.despensa",
+      "sha256_cert_fingerprints": [
+        "8E:06:D2:04:F4:E7:18:C4:20:BB:1E:CF:FF:91:69:E7:69:0B:BA:45:55:D2:A0:AF:39:2B:0D:D8:E3:5B:47:53"
+      ]
+    }
+  }
+]

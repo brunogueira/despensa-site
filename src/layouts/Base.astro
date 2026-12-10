@@ -3,8 +3,9 @@ import '../styles/global.css';
 import Glyph from '../components/Glyph.astro';
 // enxuto: sem cabeçalho e rodapé do site (a página de links da bio do Instagram, /ig/).
 // italico: a página usa o itálico da Fraunces logo no começo (a palavra-chave do h1) e vale baixá-lo junto com o normal.
-interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonLd?: object; italico?: boolean; enxuto?: boolean }
-const { title, description, path = '/', noindex = false, jsonLd, italico = false, enxuto = false } = Astro.props;
+// privada: a página lê algo que é só de quem visita (o código do convite, /convite/): sem o contador de visitas e sem referrer.
+interface Props { title: string; description: string; path?: string; noindex?: boolean; jsonLd?: object; italico?: boolean; enxuto?: boolean; privada?: boolean }
+const { title, description, path = '/', noindex = false, jsonLd, italico = false, enxuto = false, privada = false } = Astro.props;
 const site = 'https://despensa.online';
 const url = new URL(path, site).href;
 const og = `${site}/og.png`;
@@ -23,6 +24,7 @@ const email = 'despensa.lista@gmail.com';
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
     {noindex && <meta name="robots" content="noindex" />}
+    {privada && <meta name="referrer" content="no-referrer" />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#191712" media="(prefers-color-scheme: dark)" />
@@ -179,7 +181,7 @@ const email = 'despensa.lista@gmail.com';
         });
       })();
     </script>
-    <!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita -->
-    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3694f1872e5440878f0bed3cada34389"}'></script>
+    {/* Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita */}
+    {!privada && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3694f1872e5440878f0bed3cada34389"}'></script>}
   </body>
 </html>
