@@ -1,10 +1,11 @@
 ---
 // Botões das lojas. Com URL, o botão vira link (cheio, na cor da marca) e o "Em breve" some; sem URL, fica tracejado e sem link.
 // Botão próprio, nas cores dos tokens: o selo oficial das lojas tem branco puro, que a marca não usa.
+// soAndroid: só a Google Play, sem o "Em breve" da App Store.
 // onde: de qual ponto da página veio o clique (hero, fim, planos). Vai no referrer da Google Play, que o Play Console
 // mostra em "Aquisição de usuários" (utm_source e utm_campaign). Não usa cookie e não diz nada sobre a pessoa.
-interface Props { center?: boolean; onde?: string }
-const { center = false, onde = 'site' } = Astro.props;
+interface Props { center?: boolean; onde?: string; soAndroid?: boolean }
+const { center = false, onde = 'site', soAndroid = false } = Astro.props;
 
 const appStore: string | null = null;
 const googlePlay: string | null = 'https://play.google.com/store/apps/details?id=com.brunogueira.despensa';
@@ -12,7 +13,7 @@ const comOrigem = (url: string) => `${url}&referrer=${encodeURIComponent(`utm_so
 const lojas = [
   { nome: 'App Store', pre: 'Baixe na', url: appStore, icone: 'apple' },
   { nome: 'Google Play', pre: 'Disponível no', url: googlePlay && comOrigem(googlePlay), icone: 'play' },
-].sort((a, b) => Number(!a.url) - Number(!b.url)); // as que já têm link vêm primeiro
+].filter((l) => !soAndroid || l.icone === 'play').sort((a, b) => Number(!a.url) - Number(!b.url)); // as que já têm link vêm primeiro
 ---
 <div class={`stores${center ? ' center-stores' : ''}`}>
   {lojas.map((l) => {
