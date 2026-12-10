@@ -23,9 +23,9 @@ conferida com notas reais do Paraná, de Pernambuco, do Rio de Janeiro, do Rio G
 demais estados, o app tenta ler a nota pela página da Fazenda e, se não conseguir, sugere registrar a compra por
 foto. No Distrito Federal e em Minas Gerais, a Fazenda pede uma verificação de segurança. No iPhone, o app abre a
 consulta na tela do Safari dentro do app, você conclui a verificação, abre a nota (toca em "Continuar" no DF ou em
-"Visualizar" em Minas) e depois toca em Compartilhar e em Despensa. No Android, no Distrito Federal o app mostra a
-página, você toca em "Continuar" e ele lê a nota (se não der, sugere a foto); em Minas Gerais, sugere a foto. A foto
-da nota continua como alternativa.
+"Visualizar" em Minas) e depois toca em Compartilhar e em Despensa. No Android, o app mostra a página da
+consulta, você conclui a verificação, toca em "Continuar" (no DF) ou em "Visualizar" (em Minas) e ele lê a nota; se
+não der, sugere a foto. A foto da nota continua como alternativa.
 
 ## 3. Sua conta
 
