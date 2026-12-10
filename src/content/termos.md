@@ -1,6 +1,6 @@
 # Termos de uso da Despensa
 
-Última atualização: 4 de dezembro de 2026
+Última atualização: 9 de dezembro de 2026
 
 Estes termos ficam publicados em https://despensa.online/termos.
 
@@ -50,7 +50,7 @@ da nota continua como alternativa.
 
 - Você pode convidar uma pessoa de fora da casa para **uma lista sua** (só listas pessoais). A
   pessoa precisa ter conta no app.
-- O convite é um código ou link que vale **30 minutos**. Quem entra por ele fica pendente até
+- O convite é um código ou link que vale **24 horas**. Quem entra por ele fica pendente até
   você **aprovar ou recusar**. Só convide pessoas que você conhece e envie o código a quem você
   quer que entre.
 - Você escolhe se a pessoa **só vê** ou **também edita**, e pode **mudar isso depois**. Quem só

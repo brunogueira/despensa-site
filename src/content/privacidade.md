@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 8 de dezembro de 2026
+Última atualização: 9 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -66,12 +66,13 @@ lista (ver 2.2.1). Isso é garantido por regras no banco de dados.
 Você pode convidar uma pessoa para **uma lista só**, mesmo que ela não seja da sua casa. Só vale
 para listas pessoais (visibilidade "só eu"). Como funciona:
 
-- **Convite:** um código curto (e um link) que vale por **30 minutos** e depois some sozinho.
+- **Convite:** um código curto (e um link) que vale por **24 horas** e depois some sozinho.
   Quem tem o código pode pedir para entrar, e a permissão (só ver ou também editar) vai junto.
   O convite não mostra o conteúdo da lista, só o nome dela e quem convidou.
 - **Aprovação do dono:** quem entra pelo código fica **pendente**. O dono da lista vê quem pediu
   e **aprova ou recusa**. Só depois de aprovada a pessoa vê a lista. Se o dono recusar, o pedido
-  é apagado.
+  é apagado, e os convites que já existiam deixam de valer para aquela pessoa. Ela só consegue
+  pedir de novo com um convite criado depois da recusa.
 - **Permissão:** quem convida define se a pessoa **só vê** ou **também edita**, e pode **mudar
   isso depois**.
 - **O que o convidado vê:** o nome e o ícone da lista, os itens (nome, quantidade, unidade,
@@ -83,7 +84,11 @@ para listas pessoais (visibilidade "só eu"). Como funciona:
   nome dele aparece nesses itens.
 - **Sair e remover:** o convidado pode **sair da lista** quando quiser, e o dono pode **remover**
   qualquer convidado. A lista some do aparelho do convidado; os itens que ele adicionou ou
-  marcou continuam na lista. Para voltar, é preciso um convite novo.
+  marcou continuam na lista. Quem saiu por conta própria pode voltar com o mesmo convite, se ele
+  ainda valer. Quem foi removido só volta com um convite criado depois da remoção.
+- **Registro de recusa e remoção:** para os convites antigos não servirem mais e para o dono sempre
+  confirmar a volta da pessoa, guardamos a lista, a conta dela e a hora em que foi recusada ou
+  removida. Esse registro é apagado depois de cerca de 2 dias.
 - **Quando é apagado:** se o dono excluir a lista, os convidados e os convites pendentes são
   apagados junto. Se o dono sair da casa (ou for removido dela) ou apagar a conta, as listas
   dele que só ele ou pessoas escolhidas viam deixam de existir. As listas da casa toda ficam com a
@@ -272,7 +277,7 @@ permite no art. 33.
 | Dado | Retenção |
 |---|---|
 | Dados no aparelho | Até você apagar o app ou apagar o item |
-| Convites de lista | Vencem em 30 minutos e somem sozinhos. Pedidos recusados são apagados na hora |
+| Convites de lista | Vencem em 24 horas e somem sozinhos. Pedidos recusados são apagados na hora; o registro da recusa ou da remoção, depois de cerca de 2 dias |
 | Participação em lista compartilhada | Até o convidado sair, o dono remover, o dono sair da casa, a lista ser excluída ou a conta de um deles ser apagada |
 | Estado da assinatura (2.3.1) | Enquanto a conta existir. Ao apagar a conta, é apagado junto |
 | Conta e dados da casa na nuvem | Enquanto a conta existir. Ao apagar a conta, os dados dela são removidos da nuvem e do aparelho (ver seção 8) |
