@@ -1,0 +1,50 @@
+---
+// Ponte para a Google Play: despensa.online/baixar/?utm_source=instagram&utm_medium=pago&utm_campaign=sp-teste-1
+// Existe porque a Meta recusa link da Play em campanha de tráfego. Leva os utm_* da URL para o referrer da Play (o Play Console
+// mostra em "Aquisição de usuários"); só os utm_* conhecidos, nada mais da URL. Sem utm, vai para a Play sem referrer.
+// Espera o load para o beacon do Cloudflare Web Analytics (sem cookie) contar a visita, e então troca a página (location.replace,
+// sem deixar esta no histórico). Sem JS: meta refresh para a Play sem referrer e o link visível.
+// Enxuta (sem rodapé com e-mail), fora do índice e do sitemap.
+import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
+
+const play = 'https://play.google.com/store/apps/details?id=com.brunogueira.despensa';
+---
+<Base title="Abrindo o Google Play | Despensa" description="Baixe a Despensa no Google Play." path="/baixar/" noindex enxuto>
+  <noscript slot="head"><meta http-equiv="refresh" content={`2;url=${play}`} /></noscript>
+  <div class="baixar">
+    <span class="baixar-marca" aria-hidden="true"><Glyph /></span>
+    <h1>Abrindo o Google&nbsp;Play…</h1>
+    <p>Se não abrir sozinho, toque no botão.</p>
+    <a class="btn baixar-btn" id="baixar-link" href={play}>Abrir no Google Play</a>
+  </div>
+  <script is:inline define:vars={{ play }}>
+    (function () {
+      var chaves = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      var url = play;
+      try {
+        var q = new URLSearchParams(location.search), pares = [];
+        chaves.forEach(function (k) {
+          var v = q.get(k);
+          if (v) pares.push([k, v.slice(0, 100)]);
+        });
+        if (pares.length) url = play + '&referrer=' + encodeURIComponent(new URLSearchParams(pares).toString());
+      } catch (e) {}
+      document.getElementById('baixar-link').href = url;
+      var foi = false;
+      function ir() { if (!foi) { foi = true; location.replace(url); } }
+      if (document.readyState === 'complete') setTimeout(ir, 300);
+      else addEventListener('load', function () { setTimeout(ir, 300); });
+      setTimeout(ir, 2500);
+    })();
+  </script>
+</Base>
+
+<style>
+  .baixar { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px 20px; text-align: center; }
+  .baixar-marca { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--primary); color: var(--on-primary); margin-bottom: 8px; }
+  .baixar-marca :global(svg) { width: 34px; height: 34px; }
+  .baixar h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.1; }
+  .baixar p { margin: 0; color: var(--text-2); }
+  .baixar-btn { margin-top: 12px; min-height: 52px; padding: 12px 24px; font-size: 1.0625rem; }
+</style>
