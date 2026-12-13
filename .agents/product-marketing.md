@@ -15,7 +15,7 @@ de cada produto, preço por kg/L e em qual mercado cada item sai mais barato.
 **Product category:** app de lista de compras (é como as pessoas procuram). Categoria na Play: Compras.
 **Product type:** app móvel (Android publicado na Google Play; iPhone ainda sem loja, depende da conta paga da Apple).
 **Business model:** grátis para a casa, sem anúncios. Plano completo opcional (assinatura "Despensa completa"):
-R$ 9,99 por mês ou R$ 71,99 por ano (R$ 6,00 por mês, 40% a menos que o mensal). O anual começa com 7 dias grátis e,
+R$ 9,99 por mês ou R$ 71,99 por ano (R$ 6,00 por mês, 40% a menos que o mensal). O anual começa com 1 mês grátis e,
 sem cancelamento, cobra o anual. A assinatura de qualquer membro libera a casa toda. O preço que vale é o da loja.
 
 ### O que o app faz hoje (conferido no código, 03/12)

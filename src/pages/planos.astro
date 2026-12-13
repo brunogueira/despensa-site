@@ -18,12 +18,12 @@ const completo = {
 // "Como começa": a ordem dos fatos de cada forma de pagar. Sem aviso ou lembrete antes da cobrança: isso não é prometido.
 const comeca = {
   anual: [
-    ['Hoje', 'Começam os 7 dias grátis do plano completo.'],
+    ['Hoje', 'Começa o mês grátis do plano completo.'],
     ['Até o fim do teste', 'Cancele quando quiser e nada é cobrado.'],
-    ['Depois dos 7 dias', 'Cobra o plano anual, R$ 71,99 por ano. Renova sozinho até você cancelar no Google Play, em Assinaturas.'],
+    ['Depois de 1 mês', 'Cobra o plano anual, R$ 71,99 por ano. Renova sozinho até você cancelar no Google Play, em Assinaturas.'],
   ],
   mensal: [
-    ['Ao assinar', 'Cobra o plano mensal, R$ 9,99. O teste de 7 dias grátis é do plano anual.'],
+    ['Ao assinar', 'Cobra o plano mensal, R$ 9,99. O mês grátis é do plano anual.'],
     ['Todo mês', 'Renova sozinho até você cancelar no Google Play, em Assinaturas.'],
     ['Ao cancelar', 'O plano completo segue até o fim do mês já pago e depois volta ao grátis, sem perder nada.'],
   ],
@@ -57,7 +57,7 @@ const promessas = [
 ];
 const check = 'M5 12.5l4.5 4.5L19 7.5';
 ---
-<Base title="Planos e preços | Despensa" description="Grátis para a casa. O plano completo traz o histórico de preços inteiro, gráficos e mais listas, para a casa toda: R$ 9,99 por mês ou R$ 71,99 por ano, com 7 dias grátis." path="/planos/" italico>
+<Base title="Planos e preços | Despensa" description="Grátis para a casa. O plano completo traz o histórico de preços inteiro, gráficos e mais listas, para a casa toda: R$ 9,99 por mês ou R$ 71,99 por ano, com 1 mês grátis no anual." path="/planos/" italico>
   {/* Cabeça curta e o alternador: dois rádios nativos (setas trocam). A troca do que aparece é só CSS (:has, em global.css, "/planos"):
        só o texto do modo escolhido fica na tela e na leitura. Sem :has, os dois aparecem juntos, o que continua correto. */}
   <section class="page-head planos-cab">
@@ -84,7 +84,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
       <div class="recibos">
         <Recibo {...gratis} />
         <Recibo {...completo}>
-          <p slot="carimbo" class="carimbo so-anual">7 dias grátis</p>
+          <p slot="carimbo" class="carimbo so-anual">1 mês grátis</p>
           <div class="so-anual">
             <p class="sum"><span>Cobrado uma vez por ano</span><span>R$ 71,99</span></p>
             <p class="tot"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 6,00</b></p>
@@ -93,7 +93,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
           <div class="so-mensal">
             <p class="sum"><span>Cobrado todo mês</span><span>R$ 9,99</span></p>
             <p class="tot"><span>Por mês</span><b class="pr"><span class="mk" aria-hidden="true"></span>R$ 9,99</b></p>
-            <p class="pe">O teste de 7 dias grátis é do plano anual.</p>
+            <p class="pe">O mês grátis é do plano anual.</p>
           </div>
         </Recibo>
       </div>

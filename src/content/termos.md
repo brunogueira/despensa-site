@@ -1,6 +1,6 @@
 # Termos de uso da Despensa
 
-Última atualização: 9 de dezembro de 2026
+Última atualização: 13 de dezembro de 2026
 
 Estes termos ficam publicados em https://despensa.online/termos.
 
@@ -111,8 +111,8 @@ O app **não tem anúncios**, nem no plano grátis nem no completo.
 
 - **Renovação automática.** Todos os planos se renovam sozinhos no fim de cada período, até você cancelar. A loja
   cobra a renovação perto do fim do período em curso.
-- **7 dias grátis no plano anual.** O plano anual começa com 7 dias grátis. **Se você não cancelar até o fim dos 7
-  dias, a loja cobra o plano anual (R$ 71,99)**, e ele se renova todo ano. A tela do plano e a tela de compra da
+- **1 mês grátis no plano anual.** O plano anual começa com 1 mês grátis. **Se você não cancelar até o fim desse
+  mês, a loja cobra o plano anual (R$ 71,99)**, e ele se renova todo ano. A tela do plano e a tela de compra da
   loja mostram o valor e a data da cobrança antes de você confirmar. O teste grátis vale uma vez por conta, pelas
   regras do Google Play.
 - **Quem cobra é a loja.** A compra, a cobrança, a renovação e o reembolso são feitos pelo Google Play, conforme as
