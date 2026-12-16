@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 9 de dezembro de 2026
+Última atualização: 15 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -43,9 +43,10 @@ com uma conta (ver 2.2):
 | Dado | Para quê |
 |---|---|
 | Listas e itens (nome, quantidade, unidade, categoria, se foi marcado) | Ser a sua lista de compras |
+| Preços da etiqueta e limite de gasto que você anota no modo no mercado | Somar o carrinho e avisar quando chegar perto do limite. Ficam só neste aparelho e nunca são enviados para a nuvem do app, mesmo com conta. Os preços valem por uma ida ao mercado: passadas 6 horas do último preço anotado, são apagados na próxima vez que você abrir o modo no mercado. O limite fica até você remover. Os dois saem ao apagar a lista, sair da conta ou apagar a conta |
 | Notas lidas: mercado, data, itens, valores, formas de pagamento, chave de acesso da nota | Mostrar suas compras, gasto do mês e histórico de preços |
 | Mercados (nome, endereço, bairro, CNPJ, nome que você deu) | Agrupar compras e comparar preços por mercado |
-| Catálogo e preços de produtos | Mostrar tendência e onde cada item sai mais barato |
+| Catálogo, preços de produtos e os nomes que você dá a códigos de barras | Mostrar tendência e onde cada item sai mais barato |
 | Casa: nome da casa e nome dos membros | Organizar a lista compartilhada |
 | Preferências (tema, onboarding) e a escolha de categoria que você faz | Lembrar como você usa o app |
 
@@ -107,7 +108,10 @@ Para saber se o app funciona e é usado, o app conta algumas ações: criar list
 ler nota, importar nota, erro ao ler nota e "abriu o app no dia". Também contamos **quantas vezes um
 limite do plano grátis apareceu** (listas, pessoas da casa, convidados, casas, histórico de preços, cores e
 fundos) e **quantas vezes alguém tocou em "Começar teste grátis"**, para saber onde o limite pesa e se a tela do
-plano é clara. Esse último contador não diz se a compra deu certo nem qual plano foi escolhido. Cada uma dessas
+plano é clara. Esse último contador não diz se a compra deu certo nem qual plano foi escolhido. Contamos ainda
+**quantas vezes um convite de lista ou de casa foi copiado ou compartilhado e quantas vezes alguém entrou numa
+lista ou numa casa por convite**, para saber se o convite funciona. Essas contagens não guardam o código, a lista,
+a casa nem quem convidou ou entrou, e não há como ligar um convite enviado a uma entrada. Cada uma dessas
 anotações tem **só três campos: o nome da ação, o dia (sem hora) e a versão do app.**
 
 Há um segundo contador, só da leitura de notas: a cada tentativa de importar uma nota, o app anota **o estado
@@ -178,6 +182,18 @@ permissão e digitar a chave da nota ou colar o link (a leitura por foto, claro,
   contamos aqui. Esse envio é do Google, que também tem a própria política de privacidade.
   Isso só se aplica ao Android e à leitura por foto: o app só aciona o ML Kit quando você usa "Registrar por foto".
 
+### 2.4.1 Código de barras em "Ver preço"
+
+Quando você lê o código de barras de um produto que o app ainda não conhece, ele manda **só esse código** ao
+nosso servidor, que procura o nome, a marca e o tamanho na base aberta **Open Food Facts** (ou nas bases irmãs
+dela). O envio vai sem a sua conta nem identificador do aparelho. Quem pergunta à base é o nosso servidor: ela
+recebe o código do produto, nunca o seu endereço de internet. Guardamos a resposta por código de barras, com a
+data em que ela vence, sem anotar quem consultou, quantas vezes nem a que horas. Para impedir abuso,
+limitamos as consultas por hora do mesmo jeito dos contadores (seção 2.3): o IP não é guardado, só um hash
+apagado poucas horas depois. Se você der um nome a um código, ele fica só no seu aparelho e é apagado se outra
+conta entrar nele. Se você puser esse produto numa lista, o nome vira um item dela, como qualquer outro, e é
+sincronizado com quem usa a lista.
+
 ### 2.5 Consulta da nota na Fazenda
 
 Para ler uma nota, o app consulta a página pública da Secretaria da Fazenda do estado da nota, usando
@@ -240,6 +256,7 @@ Se você achar que algum CPF apareceu em algum lugar do app, avise no contato da
 | Câmera para ler o QR e a foto da nota | Consentimento, dado por você na permissão do iOS ou do Android (art. 7, I); você pode retirar quando quiser nos Ajustes |
 | Dados técnicos que o ML Kit envia ao Google no Android (2.4) | Legítimo interesse do Google e nosso em manter a leitura funcionando e segura (art. 7, IX). Se você não quiser, não use "Registrar por foto": digite a chave ou cole o link, e o app não aciona o ML Kit |
 | Contadores anônimos (2.3) | Legítimo interesse em manter e melhorar o app (art. 7, IX). Os dados são anônimos e fora do alcance da LGPD quando não identificam ninguém |
+| Código de barras consultado (2.4.1) | Execução do serviço que você pediu ao ler o código (art. 7, V). Não fica ligado a você |
 | Estado da assinatura (2.3.1) | Execução do contrato que você fez ao assinar (art. 7, V) |
 | Segurança e prevenção de abuso | Legítimo interesse (art. 7, IX) |
 
@@ -257,6 +274,7 @@ Não vendemos nem alugamos dados. Compartilhamos só com quem é necessário par
 | **Google Play** (assinatura; no futuro, também a **App Store**) | Ele processa o pagamento e nos informa só o estado da assinatura (2.3.1). Nós enviamos ao Google o token da compra, para confirmá-la | Cobrar e liberar o plano |
 | **Google (ML Kit, só no Android)** | Dados técnicos de funcionamento da biblioteca de leitura de texto (2.4): métricas de desempenho, códigos de erro, modelo e versão do aparelho, versão do app e um identificador por instalação. **Nunca a foto, o texto lido nem dados da sua conta** | Manter a leitura por foto funcionando e detectar abuso |
 | **Secretaria da Fazenda do estado de cada nota** (ou a Sefaz Virtual do RS, quando ela atende esse estado) | Chave de acesso da nota | Consultar a nota (2.5) |
+| **Open Food Facts** e bases irmãs (associação sem fins lucrativos, na França) | Só o código de barras do produto, enviado pelo nosso servidor (2.4.1). Nada seu nem do seu aparelho | Achar o nome do produto |
 | **Outros membros da sua casa** | Listas, compras, mercados e o nome dos membros | A função de casa compartilhada |
 | **Convidados de uma lista** (pessoas de fora da casa) | A lista para a qual foram convidados, com seus itens, e o nome e a foto do seu perfil | A função de convite para uma lista (2.2.1) |
 
@@ -287,7 +305,8 @@ permite no art. 33.
 | Foto da nota | Só pelo instante da leitura: apagada logo depois no aparelho. Não guardamos nem enviamos |
 | Dados técnicos do ML Kit (Android) | Ficam com o Google, conforme a política dele; não controlamos o prazo. Não ficam conosco |
 | Contadores anônimos | Sem prazo definido, pois não identificam ninguém |
-| Código (hash) do IP usado só para limitar envios dos contadores | Apagado poucas horas depois (até cerca de 4 horas). O IP em si não é guardado |
+| Produto por código de barras (2.4.1) | A resposta da base vale por até 30 dias no servidor, por código, sem ligação com ninguém. O nome que você deu fica no aparelho até você apagar o app ou outra conta entrar nele; na lista, segue as regras dos itens |
+| Código (hash) do IP usado só para limitar envios dos contadores e consultas de código de barras | Apagado poucas horas depois (até cerca de 4 horas). O IP em si não é guardado |
 
 ## 8. Seus direitos
 
