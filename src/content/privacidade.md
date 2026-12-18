@@ -1,6 +1,6 @@
 # Política de privacidade da Despensa
 
-Última atualização: 15 de dezembro de 2026
+Última atualização: 18 de dezembro de 2026
 
 Esta política fica publicada em https://despensa.online/privacidade. Como apagar a conta e os
 dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
@@ -111,7 +111,11 @@ fundos) e **quantas vezes alguém tocou em "Começar teste grátis"**, para sabe
 plano é clara. Esse último contador não diz se a compra deu certo nem qual plano foi escolhido. Contamos ainda
 **quantas vezes um convite de lista ou de casa foi copiado ou compartilhado e quantas vezes alguém entrou numa
 lista ou numa casa por convite**, para saber se o convite funciona. Essas contagens não guardam o código, a lista,
-a casa nem quem convidou ou entrou, e não há como ligar um convite enviado a uma entrada. Cada uma dessas
+a casa nem quem convidou ou entrou, e não há como ligar um convite enviado a uma entrada. E contamos, **só em
+aparelhos em que ninguém entrou com uma conta ou saiu dela, quantas listas foram criadas e em quantos aparelhos o app foi
+aberto no dia**, para saber quanta gente usa a Despensa sem conta. Para contar cada aparelho uma vez só por dia, o
+app guarda no próprio aparelho a data da última contagem; essa data não é enviada, e nenhum identificador do
+aparelho ou da instalação é criado. Cada uma dessas
 anotações tem **só três campos: o nome da ação, o dia (sem hora) e a versão do app.**
 
 Há um segundo contador, só da leitura de notas: a cada tentativa de importar uma nota, o app anota **o estado
