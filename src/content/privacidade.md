@@ -20,7 +20,7 @@ dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
   técnicos.
 - Você pode usar o app sem internet. Os dados ficam primeiro no seu aparelho.
 - Com login, os dados da sua casa são sincronizados com os outros membros.
-- A leitura da foto da nota roda no seu celular; a foto e o texto lido não são enviados. No Android, a biblioteca de leitura do Google (ML Kit) pode mandar a ele dados técnicos de funcionamento, nunca a foto (seção 2.4).
+- A leitura da foto da nota roda no seu celular; a foto e o texto lido não são enviados. No Android, a biblioteca de leitura do Google (ML Kit), usada também para ler o QR da nota e o código de barras, pode mandar a ele dados técnicos de funcionamento, nunca a foto nem o que foi lido (seção 2.4).
 - Não vendemos dados, não temos publicidade e não rastreamos você entre apps.
 - Se você assinar o plano completo, **o pagamento é feito pelo Google Play** (e, no futuro, pela App Store); a Despensa não vê nem guarda dados de cartão.
 - Você pode pedir seus dados, corrigi-los e apagar sua conta e tudo que está nela.
@@ -180,7 +180,10 @@ permissão e digitar a chave da nota ou colar o link (a leitura por foto, claro,
   abuso. **Não vai nada do conteúdo da nota, da sua conta nem da sua casa.** O Google diz que não repassa
   esses dados a terceiros. A biblioteca não tem opção documentada para desligar esse envio; por isso
   contamos aqui. Esse envio é do Google, que também tem a própria política de privacidade.
-  Isso só se aplica ao Android e à leitura por foto: o app só aciona o ML Kit quando você usa "Registrar por foto".
+  Isso só se aplica ao Android e acontece quando você usa a câmera do app: ao ler o QR da nota, ao ler o código de barras
+  em "Ver preço" (nesses dois a biblioteca é a de código de barras do ML Kit, que o Google documenta com os mesmos
+  dados técnicos) e ao usar "Registrar por foto" (a de leitura de texto). Se você digitar a chave ou colar o link, o
+  app não aciona o ML Kit.
 
 ### 2.4.1 Código de barras em "Ver preço"
 
@@ -254,7 +257,7 @@ Se você achar que algum CPF apareceu em algum lugar do app, avise no contato da
 | Listas, notas, mercados e preços (2.1) e dados da casa (2.2) | Execução do serviço que você pediu ao usar o app (art. 7, V) |
 | Conta e login (2.2) | Execução do serviço que você pediu (art. 7, V) |
 | Câmera para ler o QR e a foto da nota | Consentimento, dado por você na permissão do iOS ou do Android (art. 7, I); você pode retirar quando quiser nos Ajustes |
-| Dados técnicos que o ML Kit envia ao Google no Android (2.4) | Legítimo interesse do Google e nosso em manter a leitura funcionando e segura (art. 7, IX). Se você não quiser, não use "Registrar por foto": digite a chave ou cole o link, e o app não aciona o ML Kit |
+| Dados técnicos que o ML Kit envia ao Google no Android (2.4) | Legítimo interesse do Google e nosso em manter a leitura funcionando e segura (art. 7, IX). Se você não quiser, não use a câmera do app (QR, código de barras e "Registrar por foto"): digite a chave ou cole o link, e o app não aciona o ML Kit |
 | Contadores anônimos (2.3) | Legítimo interesse em manter e melhorar o app (art. 7, IX). Os dados são anônimos e fora do alcance da LGPD quando não identificam ninguém |
 | Código de barras consultado (2.4.1) | Execução do serviço que você pediu ao ler o código (art. 7, V). Não fica ligado a você |
 | Estado da assinatura (2.3.1) | Execução do contrato que você fez ao assinar (art. 7, V) |
@@ -272,7 +275,7 @@ Não vendemos nem alugamos dados. Compartilhamos só com quem é necessário par
 | **Apple** | Dados do login com Apple; informações padrão da loja de apps, quando você baixa o app por ela | Entrar no app, distribuir o app |
 | **Google** | Dados do login com Google; informações padrão do Google Play, quando você baixa o app por ele | Entrar no app, distribuir o app |
 | **Google Play** (assinatura; no futuro, também a **App Store**) | Ele processa o pagamento e nos informa só o estado da assinatura (2.3.1). Nós enviamos ao Google o token da compra, para confirmá-la | Cobrar e liberar o plano |
-| **Google (ML Kit, só no Android)** | Dados técnicos de funcionamento da biblioteca de leitura de texto (2.4): métricas de desempenho, códigos de erro, modelo e versão do aparelho, versão do app e um identificador por instalação. **Nunca a foto, o texto lido nem dados da sua conta** | Manter a leitura por foto funcionando e detectar abuso |
+| **Google (ML Kit, só no Android)** | Dados técnicos de funcionamento das bibliotecas de leitura de texto e de código de barras (2.4): métricas de desempenho, códigos de erro, modelo e versão do aparelho, versão do app e um identificador por instalação. **Nunca a foto, o texto lido nem dados da sua conta** | Manter a leitura pela câmera funcionando e detectar abuso |
 | **Secretaria da Fazenda do estado de cada nota** (ou a Sefaz Virtual do RS, quando ela atende esse estado) | Chave de acesso da nota | Consultar a nota (2.5) |
 | **Open Food Facts** e bases irmãs (associação sem fins lucrativos, na França) | Só o código de barras do produto, enviado pelo nosso servidor (2.4.1). Nada seu nem do seu aparelho | Achar o nome do produto |
 | **Outros membros da sua casa** | Listas, compras, mercados e o nome dos membros | A função de casa compartilhada |
