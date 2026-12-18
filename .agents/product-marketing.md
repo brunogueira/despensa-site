@@ -20,7 +20,7 @@ sem cancelamento, cobra o anual. A assinatura de qualquer membro libera a casa t
 
 ### O que o app faz hoje (conferido no código, 03/12)
 - Lista compartilhada da casa em tempo real; várias listas (mercado, feira, farmácia); listas só suas.
-- Convite de uma pessoa de fora para uma lista específica: código de 30 minutos, o dono aprova, permissão de ver ou
+- Convite de uma pessoa de fora para uma lista específica: código de 24 horas, o dono aprova, permissão de ver ou
   editar, o convidado não vê o resto da casa.
 - Leitura da NFC-e pelo QR, pelo link ou pela chave digitada. Leitura conferida em PR, PE, RJ, RS e SP (`providers`).
   Nos outros estados o app tenta ler e, se não der, sugere registrar pela foto da nota (leitura no aparelho).
