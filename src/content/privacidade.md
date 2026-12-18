@@ -20,7 +20,7 @@ dados, com ou sem o app, está em https://despensa.online/excluir-conta/.
   técnicos.
 - Você pode usar o app sem internet. Os dados ficam primeiro no seu aparelho.
 - Com login, os dados da sua casa são sincronizados com os outros membros.
-- A leitura da foto da nota roda no seu celular; a foto e o texto lido não são enviados. No Android, a biblioteca de leitura do Google (ML Kit), usada também para ler o QR da nota e o código de barras, pode mandar a ele dados técnicos de funcionamento, nunca a foto nem o que foi lido (seção 2.4).
+- A leitura da foto da nota roda no seu celular; a foto e o texto lido não são enviados. No Android, a biblioteca de leitura do Google (ML Kit), usada também para ler o QR da nota e o código de barras, pode mandar a ele dados técnicos de funcionamento, nunca a foto nem o que foi lido, segundo os termos do Google (seção 2.4).
 - Não vendemos dados, não temos publicidade e não rastreamos você entre apps.
 - Se você assinar o plano completo, **o pagamento é feito pelo Google Play** (e, no futuro, pela App Store); a Despensa não vê nem guarda dados de cartão.
 - Você pode pedir seus dados, corrigi-los e apagar sua conta e tudo que está nela.
